@@ -1,0 +1,17 @@
+.col-college {
+    width: 35%;
+}
+
+.archive-btn {
+    background-color: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    border-radius: 50%;
+}
+
+/* Breakpoints */
+@media (max-width: 991px) {
+
+    .col-college {
+        width: 30%;
+    }
+}

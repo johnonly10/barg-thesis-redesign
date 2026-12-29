@@ -1,0 +1,117 @@
+.main-content { flex: 1; min-width: 0; padding-top: var(--header-space); }
+
+/* These reach up behind the floating navigation bar. */
+.main-content:has(> .page-banner, > .hero) { padding-top: 0; }
+
+.skip-link {
+    position: fixed;
+    top: -60px;
+    left: 12px;
+    z-index: 1100;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.skip-link:focus { top: 12px; color: #fff; }
+
+/* Page banner ------------------------------------------------------------- */
+.page-banner {
+    padding: calc(var(--header-space) + 34px) 0 40px;
+    background: linear-gradient(90deg, rgb(10 46 28 / 94%), rgb(17 92 55 / 62%)), url("/images/campus-1920.webp") center 40% / cover var(--color-forest);
+}
+
+.page-banner h1 { color: #fff; }
+.page-banner ol { display: flex; flex-wrap: wrap; margin-top: 6px; color: rgb(255 255 255 / 85%); font-size: 14px; }
+.page-banner li + li::before { content: "/"; margin: 0 8px; opacity: 0.6; }
+.page-banner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.page-banner a:hover { color: #fff; }
+
+.page-banner__text { max-width: 60ch; margin-top: 6px; color: rgb(255 255 255 / 88%); }
+
+.page-section { padding-top: 32px; padding-bottom: 48px; }
+
+.section-title {
+    margin-bottom: 24px;
+    font-size: clamp(21px, 2.6vw, 26px);
+    text-align: center;
+}
+
+/* Footer ------------------------------------------------------------------ */
+.site-footer { background: var(--color-forest); color: #c9d6cf; font-size: 14px; }
+
+.site-footer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.6fr;
+    gap: 32px 48px;
+    padding: 44px 0 32px;
+}
+
+.site-footer h2 { margin-bottom: 12px; color: #fff; font-size: 15px; }
+.site-footer a { color: inherit; }
+.site-footer a:hover { color: #fff; }
+.site-footer li { padding: 4px 0; overflow-wrap: anywhere; }
+.site-footer .site-footer__logo { display: inline-block; margin-bottom: 8px; color: #fff; font-size: 24px; font-weight: 700; }
+.site-footer__social { display: flex; gap: 10px; margin-top: 16px; }
+
+.site-footer__social a {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 10%);
+}
+
+.site-footer__social a:hover { background: var(--color-primary); }
+.site-footer__contact li { display: flex; align-items: baseline; gap: 10px; }
+.site-footer__contact i { flex: 0 0 16px; text-align: center; }
+.site-footer__bottom { padding: 18px 0; border-top: 1px solid rgb(255 255 255 / 12%); font-size: 13px; }
+
+.go-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1020;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: var(--shadow-lg);
+    color: #fff;
+}
+
+@media (max-width: 767px) {
+    .page-banner { padding-bottom: 26px; }
+    .page-banner__text { max-width: 60ch; margin-top: 6px; color: rgb(255 255 255 / 88%); }
+
+.page-section { padding-top: 22px; }
+    .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 32px; }
+    .site-footer__grid > :is(:first-child, :last-child) { grid-column: 1 / -1; }
+}
+
+
+@media print {
+    .site-header,
+    .site-footer,
+    .go-top { display: none; }
+}
+
+/* Blocks that rise into view while scrolling. Browsers without scroll-driven animations just show them. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+
+    @supports (animation-timeline: view()) {
+        [data-reveal] {
+            animation: reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 45%;
+        }
+    }
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(36px); }
+}

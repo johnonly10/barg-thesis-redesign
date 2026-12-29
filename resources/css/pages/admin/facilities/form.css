@@ -1,0 +1,140 @@
+.remove-btn:hover {
+    background-color: darkred;
+}
+
+.file-name-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 5px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    text-align: center;
+    font-size: 12px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.upload-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.upload-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.uploadfile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.remove-upload {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(20, 19, 20, 0.8);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    display: none;
+}
+
+.remove-upload.show {
+    display: block;
+}
+
+
+/* Room Field Container */
+.room-field-container {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    position: relative;
+}
+
+.custom-icon {
+    fill: oklch(55.1% 0.027 264.364);
+}
+
+.remove-room {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.box {
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    border-radius: 4px;
+}
+
+/* Scrollable container for rooms */
+.room-scroll-container {
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 10px;
+}
+
+.room-scroll-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.room-scroll-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.room-scroll-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.room-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.room-card {
+    margin-bottom: 15px;
+}
+
+.room-card:last-child {
+    margin-bottom: 0;
+}
+
+/* Responsive max-height adjustments */
+.room-scroll-container {
+    max-height: 400px;
+}
+
+@media (min-width: 768px) {
+    .room-scroll-container {
+        max-height: 500px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .room-scroll-container {
+        max-height: 600px;
+    }
+}

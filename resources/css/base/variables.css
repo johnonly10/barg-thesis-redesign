@@ -1,0 +1,38 @@
+/* Design tokens of the whole system. The admin and customer sides only differ in accent colour. */
+:root {
+    --color-primary: #2275fc;
+    --color-primary-dark: #1a5fd0;
+    --color-primary-soft: #eaf2ff;
+    --color-success: #15803d;
+    --color-success-soft: #e7f6ec;
+    --color-warning: #a16207;
+    --color-warning-soft: #fdf3d7;
+    --color-danger: #c62828;
+    --color-danger-soft: #fdeaea;
+    --color-info: #0e7490;
+    --color-info-soft: #e2f5f9;
+    --color-neutral: #475569;
+    --color-neutral-soft: #eef2f6;
+
+    --color-heading: #111827;
+    --color-text: #475569;
+    --color-muted: #64748b;
+    --color-border: #e2e8f0;
+    --color-border-strong: #cbd5e1;
+    --color-surface: #fff;
+    --color-surface-alt: #f8fafc;
+    --color-page: #f2f7fb;
+
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --radius-pill: 999px;
+
+    --shadow-sm: 0 1px 2px rgb(15 23 42 / 6%);
+    --shadow: 0 1px 3px rgb(15 23 42 / 8%), 0 4px 16px rgb(15 23 42 / 4%);
+    --shadow-lg: 0 12px 32px rgb(15 23 42 / 16%);
+
+    --control-height: 42px;
+    --transition: 160ms ease;
+    --focus-ring: 0 0 0 3px rgb(34 117 252 / 22%);
+}

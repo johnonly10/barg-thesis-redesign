@@ -20,6 +20,19 @@ class Payment extends Model
     ];
 
 
+    /** Statuses a reservation can move to from its current one. */
+    public const STATUS_TRANSITIONS = [
+        'pending' => ['reserved', 'completed', 'canceled'],
+        'reserved' => ['completed', 'canceled'],
+        'completed' => ['canceled'],
+        'canceled' => [],
+    ];
+
+    public function nextStatuses(): array
+    {
+        return self::STATUS_TRANSITIONS[$this->status] ?? [];
+    }
+
     public function availability()
     {
         return $this->belongsTo(Availability::class);

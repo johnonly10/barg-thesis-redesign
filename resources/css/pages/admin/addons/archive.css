@@ -1,0 +1,51 @@
+/* Search and Button Styles */
+
+.back-button {
+    white-space: nowrap;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Desktop Table Styles */
+
+.col-type {
+    width: 15%;
+}
+
+.col-show {
+    width: 15%;
+}
+
+/* Tablet Styles */
+@media (max-width: 991.98px) {
+
+    .back-button {
+        align-self: flex-end;
+    }
+
+    .col-type {
+        width: 15%;
+    }
+
+    .col-show {
+        width: 15%;
+    }
+}
+
+/* Mobile Styles */
+@media (max-width: 767.98px) {
+
+    .button-text {
+        display: none;
+    }
+}
+
+/* Print Styles */
+@media print {
+
+    .back-button {
+        display: none !important;
+    }
+}

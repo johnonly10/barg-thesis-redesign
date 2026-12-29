@@ -1,0 +1,27 @@
+/* Page defaults of the admin side. 1rem is 10px here. */
+html {
+    font-size: 62.5%;
+}
+
+body {
+    margin: 0;
+    background: var(--color-page);
+    color: var(--color-text);
+    font: 400 14px/1.5 "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, .h1 { font-size: 24px; }
+h2, .h2 { font-size: 22px; }
+h3, .h3 { font-size: 20px; }
+h4, .h4 { font-size: 18px; }
+h5, .h5 { font-size: 16px; }
+h6, .h6 { font-size: 14px; }
+
+/* Bootstrap font steps, set for the 10px rem. */
+.fs-1 { font-size: 26px !important; }
+.fs-2 { font-size: 22px !important; }
+.fs-3 { font-size: 18px !important; }
+.fs-4 { font-size: 16px !important; }
+.fs-5 { font-size: 14px !important; }
+.fs-6 { font-size: 13px !important; }

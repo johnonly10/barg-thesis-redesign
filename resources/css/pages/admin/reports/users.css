@@ -1,0 +1,27 @@
+.chart-height {
+    min-height: 300px;
+    height: 400px;
+}
+
+.chart-container {
+    background: #ffffff;
+    border-radius: var(--bs-border-radius);
+    padding: 1.5rem;
+}
+
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .chart-height {
+        min-height: 250px;
+        height: 300px;
+    }
+}

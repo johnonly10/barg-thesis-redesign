@@ -1,0 +1,59 @@
+.box {
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    border-radius: 4px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.date-range {
+    margin-bottom: 2px;
+}
+
+.qualification-status-form {
+    margin: 0;
+}
+
+.align-items-center {
+    align-items: center;
+}
+
+.addon-status-select,
+.qualification-status-select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.addon-status-select:disabled,
+.addon-update-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.change-display {
+    margin-top: 1rem;
+}
+
+/* Tables of details have no header row: two columns are enough on a phone. */
+@media (max-width: 767px) {
+    .main-content .table:not(:has(thead)) tr { display: grid; grid-template-columns: 42% 58%; }
+    .main-content .table:not(:has(thead)) :is(th, td) { width: auto !important; }
+    .main-content .table:not(:has(thead)) td { overflow-wrap: anywhere; }
+}

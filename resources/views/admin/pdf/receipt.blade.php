@@ -1,230 +1,107 @@
+{{-- Receipt of an order for an 80 mm printer. --}}
+@php
+    $customer = $order->user;
+    $peso = fn ($amount) => '₱' . number_format($amount, 2);
+    $details = array_filter([
+        'Receipt no.' => 'OR-' . str_pad($order->id, 6, '0', STR_PAD_LEFT),
+        'Ordered' => $order->created_at->timezone('Asia/Manila')->format('M j, Y g:i A'),
+        'Claimed' => $order->picked_up_date?->format('M j, Y'),
+        'Status' => App\Support\Reports\ReportFormat::status($order->status),
+        'Customer' => $customer->name ?? 'Deleted user',
+        'Year' => $customer?->role === 'student' ? $customer->year_level : null,
+        'Course' => $customer?->role === 'student' ? $customer->course?->name : null,
+        'College' => $customer?->role === 'student' ? $customer->college?->name : null,
+        'Position' => $customer?->role === 'employee' ? $customer->position?->name : null,
+    ]);
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CVSU Receipt</title>
+    <meta charset="UTF-8">
+    <title>Order receipt {{ $order->id }}</title>
     <style>
-        @page {
-            size: A4;
-            margin: 0.5in;
-        }
-
-        @font-face {
-            font-family: "DejaVu Sans";
-            src: url("{{ public_path('fonts/DejaVuSans.ttf') }}") format("truetype");
-        }
-
-        body {
-            font-family: "DejaVu Sans", Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: white;
-            font-size: 12px;
-            line-height: 1.3;
-            width: 100%;
-        }
-
-        .container {
-            width: 100%;
-            padding: 0;
-            margin: 0;
-        }
-
-        .receipt-container {
-            border: 1px dashed #333;
-            padding: 30px;
-            background: #fafafa;
-            margin: 0;
-            box-sizing: border-box;
-            min-height: auto;
-        }
-
-        /* === Header Styles === */
-        .header {
-            width: 100%;
-            margin-top: 20px;
-        }
-
-        .header-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .header-table td {
-            vertical-align: middle;
-            border: none;
-            padding: 0 10px;
-            width: auto;
-        }
-
-        .logo-left,
-        .logo-right {
-            width: 70px;
-            padding: 0;
-        }
-
-        .logo-left {
-            text-align: right;
-        }
-
-        .logo-right {
-            text-align: left;
-        }
-
-        .logo-left img {
-            height: 80px;
-            max-width: 80px;
-            margin-right: -140px;
-            margin-top: -10px;
-        }
-
-        .logo-right img {
-            height: 80px;
-            max-width: 80px;
-            margin-left: -140px;
-            margin-top: -10px;
-        }
-
-        .center-cell {
-            text-align: center;
-            vertical-align: middle;
-        }
-
-        .university-name {
-            font-size: 14px;
-            font-weight: bold;
-            margin: 0;
-            line-height: 1.1;
-            white-space: nowrap;
-            word-break: keep-all;
-        }
-
-        .subtext {
-            font-size: 12px;
-            margin: 0;
-        }
-
-        /* === Receipt Section Styles === */
-        .receipt-info div {
-            margin-bottom: 5px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .receipt-info {
-            text-align: left;
-            margin-bottom: 15px;
-            font-size: 12px;
-        }
-
-        .receipt-info .label {
-            font-weight: bold;
-        }
-
-        .items-section {
-            border-top: 1px dashed #333;
-            border-bottom: 1px dashed #333;
-            padding: 10px 0;
-            margin-bottom: 15px;
-        }
-
-        .item-header {
-            font-weight: bold;
-            border-bottom: 1px solid #333;
-            padding-bottom: 5px;
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-        }
-
-        .item {
-            margin-bottom: 8px;
-            font-size: 11px;
-        }
-
-        .item-name {
-            font-weight: bold;
-            margin-bottom: 2px;
-        }
-
-        .item-details {
-            display: flex;
-            justify-content: space-between;
-            color: #555;
-            font-size: 10px;
-        }
-
-        .total-line {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 5px;
-            font-size: 12px;
-        }
-
-        .total-line.grand-total {
-            font-weight: bold;
-            font-size: 14px;
-            border-top: 1px solid #333;
-            border-bottom: 1px solid #333;
-            padding: 8px 0;
-            margin-top: 10px;
-        }
-
-        .payment-section {
-            border-top: 1px dashed #333;
-            padding-top: 10px;
-            margin-bottom: 15px;
-        }
-
-        .footer {
-            text-align: center;
-            font-size: 10px;
-            color: #666;
-            border-top: 1px dashed #333;
-            padding-top: 10px;
-        }
-
-        .thank-you {
-            font-weight: bold;
-            margin-bottom: 5px;
-            font-size: 12px;
-        }
-
-        .generated-time {
-            margin-top: 8px;
-        }
-
-        @media print {
-            body {
-                -webkit-print-color-adjust: exact;
-            }
-
-            .receipt-container {
-                border: none;
-                background: white;
-                padding: 20px;
-            }
-
-            @page {
-                margin: 0.5in;
-            }
-
-            .header {
-                margin-top: 0;
-            }
-        }
+        @page { margin: 14px 15px; }
+        body { margin: 0; color: #111827; font-family: "DejaVu Sans", sans-serif; font-size: 7.5px; line-height: 1.4; }
+        table { width: 100%; border-collapse: collapse; }
+        td { padding: 1.5px 0; vertical-align: top; }
+        .center { text-align: center; }
+        .right { text-align: right; white-space: nowrap; }
+        .muted { color: #4b5563; }
+        .logos img { height: 32px; margin: 0 5px; }
+        .name { margin-top: 3px; font-size: 9px; font-weight: bold; }
+        h1 { margin: 9px 0 6px; padding: 5px 0; border-top: 1px solid #111827; border-bottom: 1px solid #111827; font-size: 10px; text-align: center; letter-spacing: 1px; }
+        .label { width: 58px; color: #4b5563; }
+        .block { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #6b7280; }
+        .item { font-weight: bold; }
+        .total td { padding: 5px 0; border-top: 1px solid #111827; border-bottom: 1px solid #111827; font-size: 10px; font-weight: bold; }
+        .thanks { margin-top: 10px; font-size: 8.5px; font-weight: bold; }
     </style>
 </head>
 
 <body>
-    @include('admin.pdf.partials.receipt-content', [
-        'order' => $order,
-        'orderItems' => $orderItems,
-        'transaction' => $transaction,
-    ])
+    <div class="center">
+        <div class="logos">
+            <img src="{{ public_path('images/logo/print/cvsu-logo.png') }}" alt="">
+            <img src="{{ public_path('images/logo/print/BaRG-logo.png') }}" alt="">
+        </div>
+        <div class="name">CAVITE STATE UNIVERSITY</div>
+        <div class="muted">Don Severino delas Alas Campus, Indang, Cavite</div>
+        <div>Business Affairs and Marketing Office</div>
+    </div>
+
+    <h1>ORDER RECEIPT</h1>
+
+    <table>
+        @foreach ($details as $label => $value)
+            <tr>
+                <td class="label">{{ $label }}</td>
+                <td>{{ $value }}</td>
+            </tr>
+        @endforeach
+    </table>
+
+    <table class="block">
+        @foreach ($orderItems as $item)
+            <tr>
+                <td class="item" colspan="2">{{ $item->product->name ?? 'Deleted product' }}{{ $item->variant ? " ({$item->variant->value})" : '' }}</td>
+            </tr>
+            <tr>
+                <td class="muted">{{ $item->quantity }} × {{ $peso($item->price) }}</td>
+                <td class="right">{{ $peso($item->price * $item->quantity) }}</td>
+            </tr>
+        @endforeach
+        @foreach ($order->discounts as $discount)
+            <tr>
+                <td>{{ $discount->label }}</td>
+                <td class="right">-{{ $peso($discount->amount) }}</td>
+            </tr>
+        @endforeach
+        <tr class="total">
+            <td>TOTAL</td>
+            <td class="right">{{ $peso($orderItems->sum(fn ($item) => $item->price * $item->quantity) - $order->discounts->sum('amount')) }}</td>
+        </tr>
+        <tr>
+            <td>Amount paid</td>
+            <td class="right">{{ $peso($transaction->amount_paid) }}</td>
+        </tr>
+        <tr>
+            <td>Change</td>
+            <td class="right">{{ $peso($transaction->change) }}</td>
+        </tr>
+        <tr>
+            <td>Payment</td>
+            <td class="right">{{ ucfirst($transaction->status) }}</td>
+        </tr>
+    </table>
+
+    <div class="block center">
+        <div>Processed by {{ Auth::user()->name }}</div>
+        <div class="muted">{{ Auth::user()->position?->name ?? 'Staff' }}</div>
+        <div class="thanks">Thank you!</div>
+        <div class="muted">Please keep this receipt for your records.</div>
+        <div class="muted">Printed {{ now('Asia/Manila')->format('M j, Y g:i A') }}</div>
+    </div>
 </body>
 
 </html>

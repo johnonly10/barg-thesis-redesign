@@ -1,0 +1,70 @@
+.col-image {
+    width: 14%;
+}
+
+.col-text {
+    width: 18%;
+}
+
+.col-link {
+    width: 20%;
+}
+
+.image-cell {
+    vertical-align: middle;
+}
+
+.slider-image {
+    width: 100%;
+    max-width: 140px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.slider-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Status badge */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    border-radius: 4px;
+    line-height: 1.2;
+    vertical-align: middle
+}
+
+.status-active {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.status-inactive {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+}
+
+.status-cell {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Responsive tweaks */
+@media (max-width: 991px) {
+    .col-image {
+        width: 18%;
+    }
+
+    .col-text {
+        width: 20%;
+    }
+
+    .col-link {
+        width: 20%;
+    }
+}

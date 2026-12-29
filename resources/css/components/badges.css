@@ -1,0 +1,48 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+.badge:is(.bg-primary, .badge-primary) { background: var(--color-primary-soft) !important; color: var(--color-primary-dark) !important; }
+.badge:is(.bg-success, .badge-success) { background: var(--color-success-soft) !important; color: var(--color-success) !important; }
+.badge:is(.bg-warning, .badge-warning) { background: var(--color-warning-soft) !important; color: var(--color-warning) !important; }
+.badge:is(.bg-danger, .badge-danger) { background: var(--color-danger-soft) !important; color: var(--color-danger) !important; }
+.badge:is(.bg-info, .badge-info) { background: var(--color-info-soft) !important; color: var(--color-info) !important; }
+.badge:is(.bg-secondary, .badge-secondary, .bg-dark, .badge-dark, .bg-light) { background: var(--color-neutral-soft) !important; color: var(--color-neutral) !important; }
+
+/* Badges named after a status rather than a tone. */
+.badge:is(.badge-reserved) { background: var(--color-primary-soft); color: var(--color-primary-dark); }
+.badge:is(.badge-completed, .badge-picked-up, .badge-instock) { background: var(--color-success-soft); color: var(--color-success); }
+.badge:is(.badge-pending, .badge-reorder) { background: var(--color-warning-soft); color: var(--color-warning); }
+.badge:is(.badge-canceled, .badge-outofstock) { background: var(--color-danger-soft); color: var(--color-danger); }
+
+/* "+2 more" badges and names that show details on hover or focus. */
+:is(.price-tooltip-trigger, .room-tooltip-trigger) { position: relative; }
+
+:is(.price-tooltip, .room-tooltip, .facility-tooltip).tooltip {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 20;
+    min-width: 150px;
+    max-width: 260px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--color-heading);
+    color: #fff;
+    font-size: 12px;
+    white-space: normal;
+    opacity: 1;
+}
+
+:is(.price-tooltip-trigger, .room-tooltip-trigger):is(:hover, :focus) > .tooltip,
+.facility-name:is(:hover, :focus) + .facility-tooltip { display: block; }

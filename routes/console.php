@@ -11,3 +11,4 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('orders:cancel-unpaid-orders')->everyMinute();
 Schedule::command('reservations:cancel-unpaid-reservations')->everyMinute();
 // Schedule::command('orders:cancel-unpaid-orders')->dailyAt('02:00');
+Schedule::command('model:prune', ['--model' => [App\Models\SiteEvent::class]])->daily();

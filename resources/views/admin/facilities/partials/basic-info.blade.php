@@ -46,7 +46,7 @@
             @if (isset($facility))
                 <input type="hidden" name="facility_type" value="{{ $facility->facility_type }}">
                 <small class="text-muted mt-1 d-block">
-                    <i class="bi bi-info-circle me-1"></i>
+                    <i class="fas fa-info-circle me-1"></i>
                     Facility type cannot be changed in edit mode to preserve data integrity.
                 </small>
             @endif
@@ -66,10 +66,25 @@
         <span class="alert alert-danger text-center">{{ $message }}</span>
     @enderror
 
+    @foreach ([
+        'location' => ['Location', 'Building or area on the campus', 255],
+        'operating_hours' => ['Operating hours', 'For example: Monday to Saturday, 8:00 AM to 5:00 PM', 255],
+        'amenities' => ['Amenities', 'Separate them with commas: Air conditioning, Sound system, Parking', 1000],
+    ] as $field => [$label, $hint, $length])
+        <fieldset class="{{ $field }}">
+            <div class="body-title mb-10">{{ $label }}</div>
+            <input class="form-control" type="text" name="{{ $field }}" maxlength="{{ $length }}" placeholder="{{ $hint }}"
+                aria-label="{{ $label }}" value="{{ old($field, $facility->$field ?? '') }}">
+        </fieldset>
+        @error($field)
+            <span class="alert alert-danger text-center">{{ $message }}</span>
+        @enderror
+    @endforeach
+
     <fieldset class="rules_and_regulations">
         <div class="body-title mb-10">Rules and Regulation <span class="tf-color-1">*</span></div>
         <textarea class="mb-10" id="rules" name="rules_and_regulations" placeholder="rules_and_regulations" tabindex="0"
-            aria-required="true">{{ old('rules_and_regulations', $facility->description ?? '') }}</textarea>
+            aria-required="true">{{ old('rules_and_regulations', $facility->rules_and_regulations ?? '') }}</textarea>
     </fieldset>
     @error('rules_and_regulations')
         <span class="alert alert-danger text-center">{{ $message }}</span>

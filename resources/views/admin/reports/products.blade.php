@@ -1,0 +1,118 @@
+@extends('layouts.admin')
+
+@section('content')
+    <div class="main-content-wrap">
+
+        <!-- HEADER -->
+        <x-admin.page-header title="Product Reports" :crumbs="['Product Reports' => null]">
+            <form action="{{ route('admin.report-product.download') }}" method="GET" target="_blank">
+                <button type="submit" class="btn btn-outline-dark fs-5 py-3 px-4" style="border-radius: 8px;">
+                    <i class="fas fa-file-pdf me-2"></i>PRINT
+                </button>
+            </form>
+        </x-admin.page-header>
+
+        <!-- PRODUCT REPORT CARD -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0 py-4">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-chart-line text-primary fs-2 me-3"></i>
+                    <div>
+                        <h6 class="mb-0 fw-semibold text-gray-800">Product Reports Overview</h6>
+                        <small class="text-muted">Most & least purchased products</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-4">
+
+                <!-- MOST ORDERED PRODUCTS -->
+                <div class="mb-5">
+                    <h6 class="fw-semibold mb-4 text-gray-800 fs-4 d-flex align-items-center">
+                        <i class="fas fa-arrow-circle-up text-success me-2"></i>
+                        Most Ordered Products
+                    </h6>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="border-0 fw-semibold text-gray-700 py-3 px-4">Product Name</th>
+                                    <th class="border-0 fw-semibold text-gray-700 py-3 px-4 text-center">Total Orders</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($mostFrequentLabels as $index => $label)
+                                    <tr class="border-bottom">
+                                        <td class="py-4 px-4">
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span class="badge bg-gray-100 text-gray-800 rounded-pill fs-6 px-3 py-2">
+                                                    #{{ $index + 1 }}
+                                                </span>
+                                                <span class="fw-semibold text-gray-800 fs-5">{{ $label }}</span>
+                                            </div>
+                                        </td>
+
+                                        <td class="py-4 px-4 text-center">
+                                            <span class="fw-bold fs-5 text-gray-800">
+                                                {{ number_format($mostFrequentData[$index]) }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <!-- LEAST ORDERED PRODUCTS -->
+                <div>
+                    <h6 class="fw-semibold mb-4 text-gray-800 fs-4 d-flex align-items-center">
+                        <i class="fas fa-arrow-circle-down text-danger me-2"></i>
+                        Least Ordered Products
+                    </h6>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="border-0 fw-semibold text-gray-700 py-3 px-4">Product Name</th>
+                                    <th class="border-0 fw-semibold text-gray-700 py-3 px-4 text-center">Total Orders</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($leastBoughtLabels as $index => $label)
+                                    <tr class="border-bottom">
+                                        <td class="py-4 px-4">
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span class="badge bg-gray-100 text-gray-800 rounded-pill fs-6 px-3 py-2">
+                                                    #{{ $index + 1 }}
+                                                </span>
+                                                <span class="fw-semibold text-gray-800 fs-5">{{ $label }}</span>
+                                            </div>
+                                        </td>
+
+                                        <td class="py-4 px-4 text-center">
+                                            <span class="fw-bold fs-5 text-gray-800">
+                                                {{ number_format($leastBoughtData[$index]) }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+@endsection
+
+
+@push('styles')
+    @vite('resources/css/pages/admin/reports/products.css')
+@endpush

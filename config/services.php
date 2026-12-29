@@ -39,6 +39,12 @@ return [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'redirect' => env('GOOGLE_REDIRECT_URI'),
-    ]
+    ],
+
+    // Without an id nothing is loaded; with one, visitors are asked for consent first.
+    'analytics' => [
+        'ga4_id' => env('GA4_MEASUREMENT_ID'),
+        'clarity_id' => env('CLARITY_PROJECT_ID'),
+    ],
 
 ];

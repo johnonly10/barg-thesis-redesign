@@ -1,0 +1,44 @@
+.col-position {
+    width: 15%;
+}
+
+.col-category {
+    width: 12%;
+}
+
+.col-report-type {
+    width: 15%;
+}
+
+.col-label {
+    width: 15%;
+}
+
+.col-order {
+    width: 8%;
+}
+
+/* SweetAlert2 Enhanced Styles */
+
+@media (max-width: 991px) {
+
+    .col-position {
+        width: 14%;
+    }
+
+    .col-category {
+        width: 12%;
+    }
+
+    .col-report-type {
+        width: 14%;
+    }
+
+    .col-label {
+        width: 14%;
+    }
+
+    .col-order {
+        width: 8%;
+    }
+}

@@ -25,7 +25,7 @@ class RentalController extends Controller
         // Fetch all facilities, assuming you want to display all
         $facilities = Facility::where('status', true)->orderBy('created_at', 'DESC')->paginate(10);
     
-        return view('rental', compact('facilities'));
+        return view('_unused.rental', compact('facilities'));
     }
     
     
@@ -46,7 +46,7 @@ class RentalController extends Controller
             : 0;  
     
    
-        return view('rentals_details', compact('facility', 'individualAttributes', 'wholeAttributes', 'individualPrice', 'wholePrice'));
+        return view('_unused.rentals_details', compact('facility', 'individualAttributes', 'wholeAttributes', 'individualPrice', 'wholePrice'));
     }
     
 

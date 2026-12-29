@@ -1,0 +1,5 @@
+.stat-grid + .wg-box { margin-top: 20px; }
+.funnel__bar { display: inline-block; width: 160px; height: 10px; margin-right: 8px; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--color-primary) var(--share), var(--color-neutral-soft) var(--share)); }
+.funnel-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; margin-top: 20px; }
+.funnel-lists .wg-box { margin: 0; }
+.funnel-lists li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--color-border); }

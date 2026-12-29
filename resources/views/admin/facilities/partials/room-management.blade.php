@@ -38,14 +38,14 @@
 </fieldset>
 
 <div id="dormitoryRooms" class="mt-4">
-    <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+    <div class="panel-heading border-bottom pb-3 mb-4">
         <h4>Rooms</h4>
         <div class="d-flex gap-2">
-            <button type="button" data-bs-toggle="modal" data-bs-target="#addBulkRoomsModal">
-                <i class="bi bi-plus-circle"></i> Add Multiple Rooms
+            <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#addBulkRoomsModal">
+                <i class="fas fa-plus"></i> Add Multiple Rooms
             </button>
-            <button type="button" data-bs-toggle="modal" data-bs-target="#addMultipleRoomsModal">
-                <i class="bi bi-plus-circle"></i> Add Rooms
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addMultipleRoomsModal">
+                <i class="fas fa-plus"></i> Add Rooms
             </button>
         </div>
     </div>
@@ -56,7 +56,7 @@
             <p>Select All</p>
             <button type="button" id="editSelectedRoomsBtn"
                 class="btn btn-lg btn-outline-warning me-2 edit-selected-btn" style="display: none;">
-                <i class="icon-pen"></i>
+                <i class="icon-edit-3"></i>
                 Edit Selected
             </button>
             <button type="button" id="deleteSelectedRoomsBtn" class="btn btn-lg btn-outline-danger delete-selected-btn"
@@ -68,12 +68,12 @@
     </div>
 
     <div id="noRoomsMessage" class="alert alert-warning">
-        <i class="bi bi-info-circle me-2"></i> No rooms added yet:(. Click "Add Rooms" to get started.
+        <i class="fas fa-info-circle me-2"></i> No rooms added yet. Click "Add Rooms" to get started.
     </div>
 
     <div id="roomContainer" class="mt-4">
         <div class="room-scroll-container">
-            <div class="row" id="roomCardsContainer" class="room-scroll-container">
+            <div class="row" id="roomCardsContainer">
                 <!-- Room cards will be rendered here -->
             </div>
         </div>

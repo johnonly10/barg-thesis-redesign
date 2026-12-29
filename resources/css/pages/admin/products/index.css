@@ -1,0 +1,56 @@
+/* Existing styles from your code */
+.box {
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    border-radius: 4px;
+}
+
+.variant-attribute-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.variant-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.variant-value {
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.variant-value:hover {
+    color: #28a745;
+}
+
+/* Date range inputs */
+.date-range-inputs {
+    display: none;
+}
+
+.date-range-inputs.active {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.date-range-inputs input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+/* Pagination wrapper */
+.wgp-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 15px 0;
+}

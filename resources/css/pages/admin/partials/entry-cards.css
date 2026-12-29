@@ -1,0 +1,79 @@
+/* Forms of colleges, courses and positions: one card per record. */
+:is(.colleges-container, .courses-container, .positions-container) { display: grid; gap: 20px; }
+
+:is(.college-card, .course-card, .position-card) {
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+}
+
+:is(.college-header, .course-header, .position-header) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+:is(.college-number, .course-number, .position-number) {
+    display: grid;
+    flex: 0 0 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+    font-weight: 600;
+}
+
+:is(.college-title, .course-title, .position-title) { flex: 1; min-width: 0; font-size: 18px; }
+
+:is(.college-fields, .course-fields, .position-fields) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 0 20px;
+}
+
+:is(.remove-college, .remove-course, .remove-position) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 12px;
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-danger);
+    font-size: 14px;
+    transition: background var(--transition);
+}
+
+:is(.remove-college, .remove-course, .remove-position):hover { background: var(--color-danger-soft); }
+
+:is(.add-college-btn, .add-course-btn, .add-position-btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 18px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-neutral);
+    font-weight: 600;
+    transition: background var(--transition);
+}
+
+:is(.add-college-btn, .add-course-btn, .add-position-btn):hover { background: var(--color-neutral-soft); }
+
+.form-container {
+    padding: clamp(14px, 3vw, 28px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}

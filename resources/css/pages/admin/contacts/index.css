@@ -1,0 +1,17 @@
+/* Date range inputs */
+.date-range-inputs {
+    display: none;
+}
+
+.date-range-inputs.active {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.date-range-inputs input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}

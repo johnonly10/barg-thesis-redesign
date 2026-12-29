@@ -25,7 +25,9 @@ class BreadcrumbComposer
             'shop.index' => 'Shop',
             'shop.product.details' => 'Product Details',
             'about.index' => 'About Us',
-            'contact.index' => 'Contact Us',
+            'home.contact' => 'Contact Us',
+
+            'user.index' => 'My Account',
 
             'user.profile' => 'My Profile',
             'user.profile.edit' => 'Edit Profile',
@@ -34,6 +36,8 @@ class BreadcrumbComposer
             'user.profile.image.update' => 'Update Profile Image',
             'user.profile.image.delete' => 'Delete Profile Image',
 
+            'user.wishlist' => 'My Wishlist',
+            'facilities.compare' => 'Compare Facilities',
             'user.facilities.index' => 'Facilities',
             'user.facilities.details' => 'Facility Details',
             'user.facilities.placeReservation' => 'Place Reservation',
@@ -42,7 +46,7 @@ class BreadcrumbComposer
             'user.reservations_history' => 'Reservation History',
             'user.reservation.history' => 'Reservation History',
             'user.reservation' => 'My Reservation',
-            'user.reservation-details' => 'Reservation Details',
+            'user.reservation_details' => 'Reservation Details',
             'user.account_cancel_reservation' => 'Cancel Reservation',
 
             'facility.reserve' => 'Reserve Facility',
@@ -64,12 +68,22 @@ class BreadcrumbComposer
             'google-auth' => 'Login with Google',
             'google-auth-callback' => 'Google Callback',
 
+            'user.orders' => 'My Orders',
+            'user.order.details' => 'Order Details',
             'user.order.history' => 'Order History',
             'user.account.rentals' => 'My Rentals',
         ];
 
         if ($currentRoute === 'shop.product.details') {
             $breadcrumbs[] = ['url' => route('shop.index'), 'label' => 'Shop'];
+        }
+
+        if (in_array($currentRoute, ['user.facilities.details', 'facilities.compare', 'facility.checkout'])) {
+            $breadcrumbs[] = ['url' => route('user.facilities.index'), 'label' => 'Facilities'];
+        }
+
+        if ($currentRoute === 'cart.checkout') {
+            $breadcrumbs[] = ['url' => route('cart.index'), 'label' => 'Cart'];
         }
 
         $label = $namedRoutes[$currentRoute] ?? ucwords(str_replace(['.', '-'], ' ', $currentRoute));

@@ -1,0 +1,21 @@
+#imgpreview {
+    position: relative;
+}
+
+.remove-upload {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    z-index: 10 !important;
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.remove-upload:hover {
+    background: rgba(255, 0, 0, 1);
+}

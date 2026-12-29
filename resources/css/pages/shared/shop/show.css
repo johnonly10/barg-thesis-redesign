@@ -1,0 +1,22 @@
+.product { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 28px; }
+.product__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.product__name { font-size: clamp(21px, 2.6vw, 27px); overflow-wrap: anywhere; }
+.product__share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--color-border); font-size: 14px; }
+.product__main { display: grid; gap: 28px; min-width: 0; }
+.product__main > .wg-box { margin-top: 0; }
+.product__description h3 { margin: 12px 0 4px; font-size: 15px; }
+.product__description ul { padding-left: 20px; }
+.product__description li { list-style: disc; }
+.product__description p + p { margin-top: 8px; }
+
+/* The order box stays in view next to a long description. */
+@media (min-width: 992px) {
+    .product__buy { position: sticky; top: calc(var(--header-space) + 16px); }
+}
+
+@media (max-width: 991px) {
+    .product { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .product__main { display: contents; }
+    .product__buy { order: 1; }
+    .product__main > .wg-box { order: 2; }
+}

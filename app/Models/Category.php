@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\Shared\PhotoCopyService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -42,5 +43,12 @@ class Category extends Model
         static::restoring(function ($category) {
             $category->children()->withTrashed()->get()->each->restore();
         });
+    }
+
+    public function imageUrl(): string
+    {
+        return $this->image
+            ? PhotoCopyService::url(PhotoCopyService::CATEGORIES, $this->image)
+            : asset('images/logo/BaRG-logo.png');
     }
 }

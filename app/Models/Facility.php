@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasReviews;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 
 class Facility extends Model
 {
-    use HasFactory;
+    use HasFactory, HasReviews;
 
 
     protected $fillable = [
@@ -24,8 +25,59 @@ class Facility extends Model
         'requirements',
         'archived_at',
         'archived',
-        'created_by'
+        'location',
+        'amenities',
+        'operating_hours',
+        'status',
+        'status_note',
     ];
+
+    /** Every new facility can be booked. */
+    protected $attributes = ['status' => 'available'];
+
+    public function isUnderMaintenance(): bool
+    {
+        return $this->status === 'maintenance';
+    }
+
+    /** Amenities are kept as one text, separated by commas. */
+    public function amenityList(): array
+    {
+        return array_values(array_filter(array_map('trim', explode(',', (string) $this->amenities))));
+    }
+
+    /** People the facility holds: the whole place, or all rooms together. */
+    public function totalCapacity(): int
+    {
+        return (int) max($this->facilityAttributes->max('whole_capacity'), $this->facilityAttributes->sum('capacity'));
+    }
+
+    /**
+     * A "both" facility that is booked per room.
+     */
+    public function isBookedByRoom(): bool
+    {
+        return $this->facility_type === 'both'
+            && $this->facilityAttributes->whereNotNull('room_name')->whereNotNull('capacity')->isNotEmpty();
+    }
+
+    /**
+     * A "both" facility without rooms, booked by capacity.
+     */
+    public function isBookedByCapacity(): bool
+    {
+        return $this->facility_type === 'both'
+            && ! $this->isBookedByRoom()
+            && $this->facilityAttributes->whereNull('room_name')->whereNull('capacity')->isNotEmpty();
+    }
+
+    /**
+     * The attribute that holds the capacity of the whole place.
+     */
+    public function wholePlaceAttribute(): ?FacilityAttribute
+    {
+        return $this->facilityAttributes->first(fn ($attribute) => (int) $attribute->whole_capacity > 0);
+    }
 
     public function facilityAttributes()
     {

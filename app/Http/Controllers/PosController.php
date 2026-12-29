@@ -29,6 +29,6 @@ class PosController extends Controller
             }
         }
 
-        return view('admin.pos.pos-index', compact('orders', 'selectedOrder', 'orderItems', 'search'));
+        return view('_unused.admin.pos.pos-index', compact('orders', 'selectedOrder', 'orderItems', 'search'));
     }
 }

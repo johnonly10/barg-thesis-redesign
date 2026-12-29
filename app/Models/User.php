@@ -15,6 +15,17 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
+
+    public const TYPE_USER = 'USR';
+
+    public const TYPE_ADMIN = 'ADM';
+
+    public const TYPE_DIRECTOR = 'DIR';
+
+    public const ROLES = ['student', 'employee', 'non-employee'];
+
+    public const YEAR_LEVELS = ['1st Year', '2nd Year', '3rd Year', '4th Year', '5th Year'];
+
     protected $fillable = [
         'name',
         'email',
@@ -32,6 +43,37 @@ class User extends Authenticatable
         'isDefault',
         'colleges',
     ];
+
+    public function isAdmin(): bool
+    {
+        return $this->utype === self::TYPE_ADMIN;
+    }
+
+    public function isDirector(): bool
+    {
+        return $this->utype === self::TYPE_DIRECTOR;
+    }
+
+    /**
+     * Admins and directors share the admin panel.
+     */
+    public function canAccessAdminPanel(): bool
+    {
+        return $this->isAdmin() || $this->isDirector();
+    }
+
+    public function isStudent(): bool
+    {
+        return $this->role === 'student';
+    }
+
+    /**
+     * Employees and admins hold a position in the university.
+     */
+    public function holdsPosition(): bool
+    {
+        return $this->role === 'employee' || $this->isAdmin();
+    }
 
     public function getProfileImageUrlAttribute()
     {
@@ -68,6 +110,17 @@ class User extends Authenticatable
     public function orders()
     {
         return $this->hasMany(Order::class);
+    }
+
+    /** Products saved for later, newest first. */
+    public function wishlist()
+    {
+        return $this->belongsToMany(Product::class, 'wishlists')->withTimestamps()->orderByPivot('created_at', 'desc');
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
     }
 
     public function facilities()

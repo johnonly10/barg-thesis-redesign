@@ -1,23 +1,8 @@
-<style>
-    .price-checkbox-item .form-check-input {
-        width: 2rem;
-        height: 2rem;
-        border: 2px solid #dee2e6;
-        border-radius: 6px;
-        cursor: pointer;
-        margin-top: 0.25rem;
-    }
 
-    .price-checkbox-item .form-check-input:checked {
-        background-color: #4a90e2;
-        border-color: #4a90e2;
-    }
-</style>
-
-<div id="dormitoryFields" class="d-flex justify-content-between align-items-center border-bottom pb-3">
+<div id="dormitoryFields" class="panel-heading border-bottom pb-3">
     <h4>Prices</h4>
-    <button type="button" data-bs-toggle="modal" data-bs-target="#addPrice">
-        <i class="bi bi-plus-circle"></i> Add Price
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPrice">
+        <i class="fas fa-plus"></i> Add Price
     </button>
 </div>
 
@@ -54,7 +39,7 @@
 </div>
 
 <p id="noPricesMessage" class="alert alert-warning mt-3">
-    <i class="bi bi-info-circle me-2"></i> No prices added yet :(
+    <i class="fas fa-info-circle me-2"></i> No prices added yet :(
 </p>
 
 <div id="priceTypeContainer" style="display: none;">

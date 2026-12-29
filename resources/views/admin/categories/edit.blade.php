@@ -1,0 +1,11 @@
+@extends('layouts.admin')
+@section('content')
+    <div class="main-content-inner">
+        <!-- main-content-wrap -->
+        <div class="main-content-wrap">
+            <x-admin.page-header title="Edit Category" :crumbs="['Categories' => route('admin.categories'), 'Edit Category' => null]" />
+            <x-admin.category-form :action="route('admin.category.update')" method="PUT" :category="$category" :parentCategories="$parentCategories"
+                buttonText="Update Category" />
+        </div>
+    </div>
+@endsection

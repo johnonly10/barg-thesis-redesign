@@ -1,0 +1,75 @@
+/* Search and Button Styles */
+
+.back-button {
+    white-space: nowrap;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Desktop Table Styles */
+
+.col-position {
+    width: 15%;
+}
+
+.col-category {
+    width: 12%;
+}
+
+.col-report-type {
+    width: 13%;
+}
+
+.col-label {
+    width: 15%;
+}
+
+.col-order {
+    width: 10%;
+}
+
+/* Tablet Styles */
+@media (max-width: 991.98px) {
+
+    .back-button {
+        align-self: flex-end;
+    }
+
+    .col-position {
+        width: 15%;
+    }
+
+    .col-category {
+        width: 12%;
+    }
+
+    .col-report-type {
+        width: 13%;
+    }
+
+    .col-label {
+        width: 15%;
+    }
+
+    .col-order {
+        width: 10%;
+    }
+}
+
+/* Mobile Styles */
+@media (max-width: 767.98px) {
+
+    .button-text {
+        display: none;
+    }
+}
+
+/* Print Styles */
+@media print {
+
+    .back-button {
+        display: none !important;
+    }
+}

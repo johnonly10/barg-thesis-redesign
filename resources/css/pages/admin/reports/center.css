@@ -1,0 +1,25 @@
+.report-group { margin-bottom: 28px; }
+.report-group h2 { margin-bottom: 12px; font-size: 17px; }
+.report-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 12px; }
+.report-list a { display: flex; gap: 12px; height: 100%; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); transition: border-color var(--transition); }
+.report-list a:hover { border-color: var(--color-primary); }
+.report-list strong { display: block; color: var(--color-heading); }
+.report-list small { display: block; color: var(--color-muted); font-size: 13px; line-height: 1.4; }
+
+.report-period { margin-bottom: 12px; color: var(--color-muted); }
+.report-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 1px; margin: 0 0 20px; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-border); }
+.report-stats > div { padding: 14px 18px; background: var(--color-surface); }
+.report-stats dt { color: var(--color-muted); font-size: 13px; font-weight: 400; }
+.report-stats dd { margin: 0; color: var(--color-heading); font-size: 19px; font-weight: 700; white-space: nowrap; }
+.report-findings { padding-left: 18px; }
+.main-content .report-findings li { display: list-item; margin-bottom: 4px; list-style: disc; }
+.main-content .table td.nowrap { white-space: nowrap; }
+.main-content .table tfoot td { border-top: 1px solid var(--color-border-strong); border-bottom: 0; color: var(--color-heading); font-weight: 700; }
+
+@media (max-width: 767px) {
+    .main-content .table-stack tfoot, .main-content .table-stack tfoot tr { display: block; }
+    .main-content .table-stack tfoot tr { padding: 6px 14px; }
+    .main-content .table-stack tfoot td { display: flex; justify-content: space-between; border: 0; padding: 5px 0; }
+    .main-content .table-stack tfoot td[data-empty] { display: none; }
+    .main-content .table-stack tfoot td:not(:first-child)::before { content: attr(data-label); color: var(--color-muted); font-weight: 500; }
+}

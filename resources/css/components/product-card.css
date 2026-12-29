@@ -1,0 +1,101 @@
+/* Card of a product or facility in every customer list. */
+.item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 22px; }
+.facility-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.item-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background: var(--color-surface);
+    transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms var(--ease-out);
+}
+
+.item-card__media { position: relative; overflow: hidden; background: var(--color-neutral-soft); }
+.item-card__image { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 600ms var(--ease-out); }
+.item-card--wide .item-card__image { aspect-ratio: 4 / 3; }
+.item-card__badges { position: absolute; top: 12px; left: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+.item-card:is(:hover, :focus-within) { border-color: rgb(23 122 73 / 35%); box-shadow: 0 16px 36px rgb(13 42 27 / 14%); transform: translateY(-4px); }
+.item-card:is(:hover, :focus-within) .item-card__image { transform: scale(1.06); }
+
+.item-card__body { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 16px; }
+.item-card__category { color: var(--color-muted); font-size: 13px; }
+.item-card__title { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.item-card__title a { color: inherit; }
+.item-card__title a::after { content: ""; position: absolute; inset: 0; }
+.item-card__title a:focus-visible { outline: 0; }
+.item-card__title a:focus-visible::after { border-radius: 18px; outline: 2px solid var(--color-primary); outline-offset: -2px; }
+
+.item-card__text {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--color-muted);
+    font-size: 14px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.item-card__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-top: auto; padding-top: 8px; }
+.item-card__price { color: var(--color-primary); font-size: 17px; font-weight: 700; }
+.item-card__stock { font-size: 13px; font-weight: 500; }
+.item-card__stock.is-in { color: var(--color-muted); }
+.item-card__stock.is-low { color: var(--color-warning); }
+.item-card__stock.is-out { color: var(--color-danger); }
+
+/* Above the link that covers the card. */
+.item-card__action { z-index: 1; width: 100%; min-height: 44px; margin-top: 8px; }
+.item-card__action i { transition: transform 240ms var(--ease-out); }
+.item-card__action:hover i { transform: translateX(2px) rotate(-8deg); }
+.item-card__action.is-added { border-color: var(--color-success); background: var(--color-success); animation: added 420ms var(--ease-out); }
+.item-card__action.is-added i::before { content: "\f00c"; }
+
+@keyframes added {
+    40% { transform: scale(1.04); }
+}
+
+.item-card.is-unavailable:is(:hover, :focus-within) { border-color: var(--color-border); box-shadow: none; transform: none; }
+.item-card.is-unavailable .item-card__image { filter: grayscale(1); opacity: 0.55; transform: none; }
+
+/* The box must stay above the link that covers the card. */
+.facility-compare { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; align-self: center; min-height: 40px; color: var(--color-heading); font-size: 14px; cursor: pointer; }
+.facility-from strong { color: var(--color-primary); font-size: 18px; }
+
+/* Facts of a facility ----------------------------------------------------- */
+.facility-facts { display: grid; gap: 10px; margin-top: auto; font-size: 14px; }
+.facility-facts:has(> div) { padding-top: 12px; border-top: 1px solid var(--color-border); }
+.facility-facts dt { color: var(--color-muted); font-size: 13px; font-weight: 500; }
+.facility-facts dt i { width: 18px; color: var(--color-primary); }
+.facility-facts dd { margin: 2px 0 0; color: var(--color-heading); }
+.facility-facts dd span { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--color-surface-alt); font-size: 13px; }
+.facility-facts details { position: relative; z-index: 1; }
+.facility-facts summary { color: var(--color-primary); font-size: 13px; font-weight: 600; cursor: pointer; }
+
+/* One row that scrolls sideways. */
+.item-row { display: grid; grid-auto-columns: minmax(230px, 1fr); grid-auto-flow: column; gap: 20px; padding: 6px 4px 24px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.item-row > * { scroll-snap-align: start; }
+
+@media (max-width: 991px) {
+    .facility-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 575px) {
+    .item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .facility-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .item-card__body { padding: 12px; }
+    .item-card__title { font-size: 15px; }
+    .item-card__text { font-size: 13px; }
+    .item-row { grid-auto-columns: 200px; gap: 12px; }
+
+    /* A row that shows a part of the next card. */
+    .item-grid--slider { grid-auto-columns: 82%; grid-auto-flow: column; grid-template-columns: none; margin-inline: -12px; padding: 4px 12px 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 12px; scrollbar-width: none; }
+    .item-grid--slider > * { scroll-snap-align: start; }
+}
+
+@media (max-width: 339px) {
+    .item-grid:not(.item-grid--slider) { grid-template-columns: minmax(0, 1fr); }
+    .item-card__image { aspect-ratio: 4 / 3; }
+}

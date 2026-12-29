@@ -2,22 +2,7 @@
 @section('content')
     <div class="main-content-inner">
         <div class="main-content-wrap">
-            <div class="flex items-center flex-wrap justify-between gap20 mb-27">
-                <h3>Discounts</h3>
-                <ul class="breadcrumbs flex items-center flex-wrap justify-start gap10">
-                    <li>
-                        <a href="{{ route('admin.index') }}">
-                            <div class="text-tiny">Dashboard</div>
-                        </a>
-                    </li>
-                    <li>
-                        <i class="icon-chevron-right"></i>
-                    </li>
-                    <li>
-                        <div class="text-tiny">Discounts</div>
-                    </li>
-                </ul>
-            </div>
+            <x-admin.page-header title="Discounts" :crumbs="['Discounts' => null]" />
 
             <div class="wg-box">
                 <div class="flex items-center justify-between gap10 flex-wrap">
@@ -33,17 +18,13 @@
                     <a class="tf-button w-auto" href="{{ route('discounts.create') }}">
                         <i class="icon-plus"></i> Add new
                     </a>
-                    <a class="tf-button w-auto" href="{{ route('discounts.archived') }}">
+                    <a class="tf-button style-2" href="{{ route('discounts.archived') }}">
                         <i class="icon-archive"></i> Archived Discounts
                     </a>
                 </div>
 
                 <div class="table-all-user g-table">
                     <div class="table-responsive">
-                        @if (session('status'))
-                            <p class="alert alert-success">{{ session('status') }}</p>
-                        @endif
-
                         <table class="table table-striped table-bordered">
                             <thead class="thead-light">
                                 <tr>
@@ -122,73 +103,7 @@
     </div>
 @endsection
 
-@push('styles')
-    <style>
-        .badge {
-            display: inline-block;
-            padding: 2px 8px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #fff;
-            border-radius: 12px;
-        }
-
-        .badge-success {
-            background-color: #28a745;
-        }
-
-        .badge-danger {
-            background-color: #dc3545;
-        }
-
-        .badge-info {
-            background-color: #17a2b8;
-        }
-
-        .badge-primary {
-            background-color: #007bff;
-        }
-
-        .badge-warning {
-            background-color: #ffc107;
-            color: #212529;
-        }
-
-        .badge-secondary {
-            background-color: #6c757d;
-        }
-
-        .alert-success {
-            background-color: #d4edda;
-            border-color: #c3e6cb;
-            color: #155724;
-            padding: 12px 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-    </style>
-@endpush
 
 @push('scripts')
-    <script>
-        $(function() {
-            $('.delete').closest('form').on('submit', function(e) {
-                e.preventDefault();
-                var form = $(this);
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You want to archive this discount?",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#dc3545',
-                    cancelButtonColor: '#6c757d',
-                    confirmButtonText: 'Yes, archive it!'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        form.off('submit').submit();
-                    }
-                });
-            });
-        });
-    </script>
+    @vite('resources/js/pages/admin/discounts/index.js')
 @endpush

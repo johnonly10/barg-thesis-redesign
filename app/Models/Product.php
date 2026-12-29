@@ -2,16 +2,20 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasReviews;
+use App\Services\Shared\PhotoCopyService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    use HasFactory;
+    use HasFactory, HasReviews;
 
     protected $fillable = [
         'name',
         'slug',
+        'sku',
         'short_description',
         'description',
         'price',
@@ -53,6 +57,12 @@ class Product extends Model
         return $this->belongsToMany(Order::class, 'order_items')->withPivot('quantity', 'price');
     }
 
+    /** Address of the main photo in the size of the shop. */
+    public function photoUrl(): string
+    {
+        return PhotoCopyService::url(PhotoCopyService::PRODUCTS, $this->image);
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id');
@@ -73,6 +83,20 @@ class Product extends Model
     {
         return $this->hasMany(OrderItem::class);
     }
+
+    public function stockMovements()
+    {
+        return $this->hasMany(StockMovement::class);
+    }
+
+    /** Selling price of everything on hand. */
+    public function stockValue(): float
+    {
+        return (float) ($this->attributeValues->isNotEmpty()
+            ? $this->attributeValues->sum(fn ($variant) => $variant->price * $variant->quantity)
+            : $this->price * $this->quantity);
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);
@@ -117,5 +141,42 @@ class Product extends Model
         }
 
         return $query;
+    }
+
+    /** Everything a product card shows: category, variants, rating and pieces sold. */
+    public function scopeForCards(Builder $query): Builder
+    {
+        return $query->with('category', 'attributeValues')
+            ->withRating()
+            ->withSum(['orderItems as sold_count' => fn (Builder $items) => $items->whereRelation('order', 'status', '!=', 'canceled')], 'quantity');
+    }
+
+    /** Has at least one piece left, on the product or on one of its variants. */
+    public function scopeInStock(Builder $query): Builder
+    {
+        return $query->where(fn (Builder $q) => $q
+            ->whereHas('attributeValues', fn (Builder $variant) => $variant->where('quantity', '>', 0))
+            ->orWhere(fn (Builder $plain) => $plain->whereDoesntHave('attributeValues')->where('quantity', '>', 0)));
+    }
+
+    /** Pieces on sale; products with variants have their stock on the variants. */
+    public function availableStock(): int
+    {
+        return (int) ($this->attributeValues->isNotEmpty() ? $this->attributeValues->sum('quantity') : $this->quantity);
+    }
+
+    /** Price as shown in lists, a range when the variants differ. */
+    public function priceLabel(): string
+    {
+        $prices = $this->attributeValues->pluck('price')->filter();
+
+        if ($prices->isEmpty()) {
+            return '₱' . number_format($this->price, 2);
+        }
+
+        return $prices->map(fn ($price) => (float) $price)->unique()->sort()->values()
+            ->pipe(fn ($sorted) => $sorted->count() > 1 ? collect([$sorted->first(), $sorted->last()]) : $sorted)
+            ->map(fn ($price) => '₱' . number_format($price, 2))
+            ->join(' - ');
     }
 }

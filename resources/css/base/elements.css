@@ -1,0 +1,57 @@
+/* Element defaults shared by the admin and customer sides. */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    margin: 0;
+    color: var(--color-heading);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+p,
+ul,
+ol,
+dl,
+fieldset {
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    list-style: none;
+}
+
+/* Text written in the editor keeps its bullets and spacing. */
+.rich-text :is(ul, ol) { padding-left: 1.4em; }
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+small,
+.small {
+    font-size: 12.5px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
+    }
+}

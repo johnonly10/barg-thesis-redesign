@@ -1,0 +1,24 @@
+/* Helper classes used in the admin views besides those of Bootstrap. */
+.flex { display: flex; }
+.flex-grow { flex-grow: 1; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap10 { gap: 10px; }
+.gap20 { gap: 20px; }
+.gap22 { gap: 22px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-20 { margin-bottom: 20px; }
+
+.w-full { width: 100%; }
+.hidden { display: none; }
+.cursor-pointer { cursor: pointer; }
+
+.body-title-2 { color: var(--color-heading); font-weight: 600; }
+.body-text { color: var(--color-text); }
+.text-tiny { color: var(--color-muted); font-size: 13px; line-height: 1.4; }
+
+.block-legend { display: flex; align-items: center; gap: 6px; }
+.block-legend .dot { width: 10px; height: 10px; border-radius: 50%; }

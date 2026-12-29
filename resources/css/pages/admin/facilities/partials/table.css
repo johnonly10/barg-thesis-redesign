@@ -1,0 +1,26 @@
+.facility-cell {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 250px;
+}
+
+.facility-img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.facility-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+}
+
+.facility-name:hover+.facility-tooltip,
+.facility-name:focus+.facility-tooltip {
+    display: block;
+}

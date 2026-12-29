@@ -1,0 +1,57 @@
+.text-gray-900 {
+    color: var(--bs-gray-900) !important;
+}
+
+.text-gray-800 {
+    color: var(--bs-gray-800) !important;
+}
+
+.text-gray-700 {
+    color: var(--bs-gray-700) !important;
+}
+
+.text-gray-600 {
+    color: var(--bs-gray-600) !important;
+}
+
+.text-gray-500 {
+    color: var(--bs-gray-500) !important;
+}
+
+.text-gray-400 {
+    color: var(--bs-gray-400) !important;
+}
+
+.border-gray-300 {
+    border-color: var(--bs-gray-300) !important;
+}
+
+/* Inventory-specific typography */
+.product-name {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--bs-gray-900);
+}
+
+.category-name {
+    font-size: 1.1rem;
+}
+
+.stock-quantity {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--bs-gray-800);
+}
+
+/* Badges for stock statuses */
+
+@media (max-width: 768px) {
+
+    .product-name {
+        font-size: 1.25rem;
+    }
+
+    .stock-quantity {
+        font-size: 1.25rem;
+    }
+}

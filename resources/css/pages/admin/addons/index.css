@@ -1,0 +1,30 @@
+.col-facility {
+    width: 13%;
+}
+
+.col-type {
+    width: 12%;
+}
+
+.col-quantity {
+    width: 10%;
+}
+
+.col-refundable {
+    width: 10%;
+}
+
+@media (max-width:991px) {
+
+    .col-type {
+        width: 15%;
+    }
+
+    .col-quantity {
+        width: 10%;
+    }
+
+    .col-refundable {
+        width: 10%;
+    }
+}

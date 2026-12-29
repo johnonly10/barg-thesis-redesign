@@ -1,0 +1,14 @@
+.profile-image-container {
+    position: relative;
+    display: inline-block;
+}
+
+.profile-image-container:hover .image-overlay {
+    opacity: 1 !important;
+}
+
+.profile-image-container:hover .profile-image {
+    filter: brightness(0.7);
+}
+
+.form-group { margin-bottom: 18px; }

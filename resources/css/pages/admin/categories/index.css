@@ -1,0 +1,131 @@
+.category-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.parent-row {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.parent-row:hover {
+    background-color: #f8f9fa !important;
+}
+
+.parent-row.expanded {
+    border-left: 3px solid #007bff;
+    background-color: #f0f7ff !important;
+}
+
+.child-row {
+    background-color: #fafbfc !important;
+    border-left: 3px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.child-row:hover {
+    background-color: #f1f3f5 !important;
+}
+
+.category-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0;
+}
+
+.child-content {
+    padding-left: 20px;
+}
+
+.category-toggle {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.toggle-icon {
+    transition: transform 0.3s ease;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+.parent-row.expanded .toggle-icon {
+    transform: rotate(90deg);
+    color: #007bff;
+}
+
+.toggle-placeholder {
+    width: 20px;
+    display: inline-block;
+}
+
+.child-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 8px;
+    color: #6c757d;
+    position: relative;
+}
+
+.child-line {
+    width: 2px;
+    height: 100%;
+    background-color: #dee2e6;
+    position: absolute;
+    left: -15px;
+    top: 0;
+}
+
+.child-indicator i {
+    font-size: 16px;
+}
+
+.category-name-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.action-link {
+    text-decoration: none;
+}
+
+/* Smooth expand/collapse animation */
+.child-row {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.child-row.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Image styling */
+.category-content .image img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+}
+
+.child-content .image img {
+    width: 35px;
+    height: 35px;
+}
+
+.box {
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    border-radius: 4px;
+    flex-shrink: 0;
+}

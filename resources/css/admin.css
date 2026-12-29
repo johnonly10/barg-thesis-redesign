@@ -1,0 +1,16 @@
+@import "./base/variables.css";
+@import "./base/elements.css";
+@import "./base/admin.css";
+@import "./layouts/admin.css";
+@import "./components/buttons.css";
+@import "./components/header-buttons.css";
+@import "./components/forms.css";
+@import "./components/tables.css";
+@import "./components/cards.css";
+@import "./components/badges.css";
+@import "./components/feedback.css";
+@import "./components/filters.css";
+@import "./components/notifications.css";
+@import "./components/insights.css";
+@import "./components/admin-search.css";
+@import "./utilities/admin.css";

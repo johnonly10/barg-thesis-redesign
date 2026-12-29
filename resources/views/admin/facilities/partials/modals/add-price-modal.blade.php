@@ -62,7 +62,7 @@
                                             @endforeach
                                         @else
                                             <p class="text-muted mb-0 small">
-                                                <i class="bi bi-info-circle me-1"></i>
+                                                <i class="fas fa-info-circle me-1"></i>
                                                 No discounts available. You can add discounts in the Discounts management
                                                 section.
                                             </p>
@@ -81,7 +81,7 @@
                 </div>
                 <div id="priceFormContainer">
                 </div>
-                <button type="button" id="addMultiplePricesRowBtn" style="margin-top: 10px;">
+                <button type="button" id="addMultiplePricesRowBtn" class="btn btn-outline-primary mt-2">
                     <i class="fa-solid fa-plus"></i> Add Another Price
                 </button>
             </div>

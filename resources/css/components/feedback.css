@@ -1,0 +1,97 @@
+/* Messages, empty states, loading and dialogs. */
+/* Free text by default; an icon, one block and a close button stand side by side. */
+.alert {
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-size: 14px;
+}
+
+.alert:has(> .btn-close, > i + :is(div, span):last-child) { display: flex; align-items: flex-start; gap: 10px; }
+.alert:has(> .btn-close) > :is(div, span) { flex: 1; }
+.alert-success { border-color: #bfe5cb; background: var(--color-success-soft); color: var(--color-success); }
+.alert-danger { border-color: #f3c4c4; background: var(--color-danger-soft); color: var(--color-danger); }
+.alert-warning { border-color: #f2dc9d; background: var(--color-warning-soft); color: var(--color-warning); }
+.alert-info { border-color: #b5e2ec; background: var(--color-info-soft); color: var(--color-info); }
+.alert .btn-close { position: static; margin-left: auto; padding: 4px; font-size: 12px; }
+
+.empty-state,
+.empty-state-table {
+    padding: 40px 16px !important;
+    text-align: center;
+}
+
+.empty-icon {
+    display: grid;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 14px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-neutral-soft);
+    color: var(--color-muted);
+    font-size: 26px;
+}
+
+.empty-state p,
+.empty-state-table p { margin: 4px 0 16px; color: var(--color-muted); }
+
+.loading-indicator {
+    position: fixed;
+    inset: 0;
+    z-index: 1080;
+    background: rgb(255 255 255 / 60%);
+}
+
+.loading-indicator .spinner-border {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+}
+
+/* Bootstrap modals -------------------------------------------------------- */
+.modal-content {
+    border: 0;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header,
+.modal-footer { padding: 16px 20px; border-color: var(--color-border); }
+.modal-body { padding: 20px; }
+.modal-title { font-size: 17px; }
+
+@media (max-width: 575px) {
+    .modal-dialog { margin: 10px; }
+    .modal-footer > * { flex: 1; }
+}
+
+/* SweetAlert2 dialogs ----------------------------------------------------- */
+.swal2-popup {
+    width: 440px;
+    max-width: calc(100vw - 24px);
+    border-radius: var(--radius-lg);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.swal2-popup .swal2-title { font-size: 20px; }
+.swal2-popup .swal2-html-container { color: var(--color-text); font-size: 14px; line-height: 1.6; }
+.swal2-popup .swal2-icon { font-size: 11px; }
+.swal2-popup .swal2-styled { min-height: 42px; padding: 9px 20px; border-radius: var(--radius); font-size: 14px; font-weight: 600; }
+.swal2-popup .swal2-confirm { background-color: var(--color-primary) !important; }
+.swal2-popup .swal2-confirm.swal2-danger { background-color: var(--color-danger) !important; }
+.swal2-popup .swal2-cancel { border: 1px solid var(--color-border-strong); background-color: var(--color-surface) !important; color: var(--color-neutral) !important; }
+
+/* toastr ------------------------------------------------------------------ */
+#toast-container > div {
+    width: min(340px, calc(100vw - 24px));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    font-size: 14px;
+    opacity: 1;
+}

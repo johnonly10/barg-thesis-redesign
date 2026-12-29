@@ -1,0 +1,4 @@
+.time-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.time-btn { min-height: 44px; }
+.time-btn.active { border-color: var(--color-primary); background: var(--color-primary); color: #fff; }
+#calendar { max-width: 720px; }
