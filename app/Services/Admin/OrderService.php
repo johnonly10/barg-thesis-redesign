@@ -5,18 +5,18 @@ namespace App\Services\Admin;
 use App\Models\Order;
 use App\Models\Transaction;
 use App\Models\User;
-use App\Notifications\OrderCanceledNotification;
-use App\Services\Shared\StockService;
+use App\Services\Shared\OrderCancellationService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class OrderService
 {
     private const DATE_COLUMNS = ['created_at', 'reservation_date', 'picked_up_date', 'canceled_date'];
 
-    public function __construct(private StockService $stock) {}
+    public function __construct(private OrderCancellationService $cancellations) {}
 
     public function paginate(array $filters): LengthAwarePaginator
     {
@@ -68,31 +68,31 @@ class OrderService
     }
 
     /**
-     * Change the status of an order. Canceling puts its items back in stock and notifies the customer.
+     * Cancel an unpaid order, put its items back in stock and notify the customer.
+     *
+     * @throws ValidationException when the order is canceled, picked up or paid already
      */
-    public function updateStatus(Order $order, string $status, ?string $reason, User $admin): void
+    public function cancel(Order $order, string $reason, User $admin): void
     {
-        DB::transaction(function () use ($order, $status, $reason, $admin) {
-            if ($status === 'canceled' && $order->status !== 'canceled') {
-                $this->stock->restoreForOrder($order);
-
-                $order->canceled_date = Carbon::now();
-                $order->canceled_reason = $reason;
-                $order->updated_by = $admin->id;
-                $order->user->notify(new OrderCanceledNotification($order));
-            }
-
-            $order->status = $status;
-            $order->save();
-        });
+        if (! $this->cancellations->cancel($order, $reason, $admin)) {
+            throw ValidationException::withMessages(['canceled_reason' => $this->finalMessage($order->fresh())]);
+        }
     }
 
     /**
      * Record the payment and mark the order as picked up.
+     *
+     * @throws ValidationException when the order is canceled or picked up already
      */
     public function completePayment(Order $order, $amountPaid, User $admin): Transaction
     {
         return DB::transaction(function () use ($order, $amountPaid, $admin) {
+            $order = Order::lockForUpdate()->findOrFail($order->id);
+
+            if ($order->status !== 'reserved') {
+                throw ValidationException::withMessages(['amount_paid' => $this->finalMessage($order)]);
+            }
+
             $transaction = Transaction::updateOrCreate(
                 ['order_id' => $order->id],
                 [
@@ -112,6 +112,13 @@ class OrderService
 
             return $transaction;
         });
+    }
+
+    private function finalMessage(Order $order): string
+    {
+        return $order->status === 'canceled'
+            ? 'This order is already canceled and cannot be changed.'
+            : 'This order is already paid and cannot be changed. Refunds are handled at the office.';
     }
 
     private function applySearch(Builder $query, string $search): Builder

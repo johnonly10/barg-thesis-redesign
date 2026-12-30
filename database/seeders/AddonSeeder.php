@@ -6,6 +6,7 @@ use Illuminate\Database\Seeder;
 use App\Models\Addon;
 use App\Models\Facility;
 use App\Models\User;
+use Illuminate\Support\Str;
 
 class AddonSeeder extends Seeder
 {
@@ -17,7 +18,7 @@ class AddonSeeder extends Seeder
             $adminUser = User::create([
                 'name' => 'Admin User',
                 'email' => 'admin@example.com',
-                'password' => bcrypt('password'),
+                'password' => bcrypt(app()->isProduction() ? Str::random(40) : 'password'),
                 'utype' => 'ADM',
             ]);
         }

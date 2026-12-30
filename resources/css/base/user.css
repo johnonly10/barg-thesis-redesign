@@ -1,26 +1,5 @@
-/* Page defaults and accent colour of the customer side. */
-:root {
-    --color-primary: #177a49;
-    --color-primary-dark: #115c37;
-    --color-primary-soft: #e8f5ee;
-    --color-page: #f7f9f8;
-    --focus-ring: 0 0 0 3px rgb(23 122 73 / 22%);
-    --color-accent: #f4b41a;
-    --color-accent-dark: #dc9c05;
-    --color-forest: #0d2a1b;
-    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-
-    /* The bar floats over the page; --header-space is what a page has to leave free for it. */
-    --header-height: 68px;
-    --header-gap: 12px;
-    --header-space: calc(var(--header-height) + var(--header-gap));
-}
-
-/* A "primary" status stays blue here, so that it differs from the green of a finished one. */
-.badge {
-    --color-primary-soft: #e7f0ff;
-    --color-primary-dark: #1d4ed8;
-}
+/* Page defaults of the customer side. */
+:root { --header-height: 88px; --header-space: var(--header-height); }
 
 body {
     display: flex;
@@ -29,15 +8,23 @@ body {
     margin: 0;
     background: var(--color-page);
     color: var(--color-text);
-    font: 400 15px/1.6 "Poppins", system-ui, sans-serif;
+    font: 400 16px/1.6 var(--font-text);
     -webkit-font-smoothing: antialiased;
 }
 
-h1, .h1 { font-size: clamp(24px, 3vw, 30px); }
-h2, .h2 { font-size: 20px; }
-h3, .h3 { font-size: 18px; }
-h4, .h4 { font-size: 17px; }
-h5, .h5 { font-size: 16px; }
-h6, .h6 { font-size: 15px; }
+/* One page width for the header, the pages and the footer. */
+body .container { width: 100%; max-width: 1400px; padding-inline: clamp(16px, 4.4vw, 64px); }
 
-:where(p) a:hover { text-decoration: underline; }
+h1, .h1 { font-size: clamp(32px, 3.6vw, 46px); }
+h2, .h2 { font-size: clamp(25px, 2.4vw, 32px); }
+h3, .h3 { font-size: 19px; }
+h4, .h4 { font-size: 18px; }
+h5, .h5 { font-size: 17px; }
+h6, .h6 { font-size: 16px; }
+
+:where(p) a { text-decoration: underline; text-decoration-color: var(--color-border-strong); }
+:where(p) a:hover { text-decoration-color: currentcolor; }
+
+@media (max-width: 991px) {
+    :root { --header-height: 72px; }
+}

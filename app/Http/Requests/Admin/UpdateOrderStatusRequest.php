@@ -8,8 +8,9 @@ class UpdateOrderStatusRequest extends AdminRequest
     {
         return [
             'order_id' => 'required|exists:orders,id',
-            'canceled_reason' => 'required_if:order_status,canceled|string|max:500',
-            'order_status' => 'required|in:reserved,canceled',
+            'canceled_reason' => 'required|string|max:500',
+            // Picking up happens with the payment, and a canceled order stays canceled.
+            'order_status' => 'required|in:canceled',
         ];
     }
 }

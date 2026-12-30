@@ -37,7 +37,7 @@
             <div class="checkout__side">
                 @include('shared.partials.user-info', ['user' => $user])
 
-                <section class="wg-box">
+                <section class="wg-box action-panel">
                     <h2>Your Order</h2>
                     <dl class="price-list">
                         @foreach ($items as $item)

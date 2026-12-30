@@ -2,3 +2,7 @@
 .time-btn { min-height: 44px; }
 .time-btn.active { border-color: var(--color-primary); background: var(--color-primary); color: #fff; }
 #calendar { max-width: 720px; }
+
+/* The free days take a moment to arrive. */
+#calendar:empty { display: grid; min-height: 560px; place-items: center; background: var(--color-surface-alt); color: var(--color-muted); }
+#calendar:empty::before { content: "Loading the calendar…"; }

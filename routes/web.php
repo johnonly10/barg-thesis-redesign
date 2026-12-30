@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\SocialAuthController;
 use App\Http\Controllers\Shared\AboutController;
 use App\Http\Controllers\Shared\ContactController;
+use App\Http\Controllers\Shared\DocumentController;
 use App\Http\Controllers\Shared\HomeController;
 use App\Http\Controllers\Shared\SearchController;
 use App\Http\Controllers\Shared\ShopController;
@@ -58,6 +59,13 @@ Route::get('/order-confirmation', [CheckoutController::class, 'confirmation'])->
 Route::middleware('auth')->group(function () {
     Route::get('/password/set', [PasswordController::class, 'create'])->name('password.set');
     Route::post('/password/set', [PasswordController::class, 'store']);
+
+    // Private files of a reservation, for staff and for the customer who sent them.
+    Route::controller(DocumentController::class)->prefix('documents')->name('documents.')->group(function () {
+        Route::get('/qualifications/{qualification}', 'qualification')->name('qualification');
+        Route::get('/discount-proofs/{discount}', 'discountProof')->name('discount-proof');
+        Route::get('/payments/{payment}/discount-proof', 'paymentProof')->name('payment-proof');
+    });
 });
 
 Route::middleware(['auth', 'verified', AuthUser::class])->group(base_path('routes/user.php'));

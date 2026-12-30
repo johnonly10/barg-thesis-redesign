@@ -42,7 +42,8 @@ class FacilityController extends Controller
     /** Two or three facilities side by side. */
     public function compare(Request $request)
     {
-        $ids = array_slice(array_values(array_filter(array_map('intval', explode(',', (string) $request->query('ids'))))), 0, self::COMPARE_LIMIT);
+        $ids = is_string($ids = $request->query('ids')) ? $ids : '';
+        $ids = array_slice(array_values(array_filter(array_map('intval', explode(',', $ids)))), 0, self::COMPARE_LIMIT);
 
         return view('user.facilities.compare', ['facilities' => $this->catalog->findMany($ids)]);
     }

@@ -8,6 +8,7 @@ use App\Models\Course;
 use App\Models\Position;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class UserSeeder extends Seeder
 {
@@ -179,6 +180,9 @@ class UserSeeder extends Seeder
 
     public function run(): void
     {
+        // Sample accounts. On a live site nobody knows the password: use "Forgot password" to get in.
+        $password = Hash::make(app()->isProduction() ? Str::random(40) : 'password123');
+
         $colleges = College::all();
         $courses = Course::all();
         $this->positionIds = Position::pluck('id')->toArray();
@@ -188,7 +192,7 @@ class UserSeeder extends Seeder
             'name' => 'John Doe',
             'email' => 'admin@cvsu.edu.ph',
             'email_verified_at' => now(),
-            'password' => Hash::make('password123'),
+            'password' => $password,
             'password_set' => true,
             'utype' => 'ADM',
             'role' => $role,
@@ -205,7 +209,7 @@ class UserSeeder extends Seeder
             'name' => 'john C. doe',
             'email' => 'user@cvsu.edu.ph',
             'email_verified_at' => now(),
-            'password' => Hash::make('password123'),
+            'password' => $password,
             'password_set' => true,
             'utype' => 'USR',
             'role' => $role,
@@ -223,7 +227,7 @@ class UserSeeder extends Seeder
             'name' => 'Director User',
             'email' => 'director@cvsu.edu.ph',
             'email_verified_at' => now(),
-            'password' => Hash::make('password123'),
+            'password' => $password,
             'password_set' => true,
             'utype' => 'DIR',
             'role' => $role,
@@ -248,7 +252,7 @@ class UserSeeder extends Seeder
                 'name' => $name,
                 'email' => $email,
                 'email_verified_at' => now(),
-                'password' => Hash::make('password123'),
+                'password' => $password,
                 'password_set' => true,
                 'utype' => 'ADM',
                 'role' => $role,
@@ -277,7 +281,7 @@ class UserSeeder extends Seeder
                 'name' => $name,
                 'email' => $studentEmail,
                 'email_verified_at' => now(),
-                'password' => Hash::make('password123'),
+                'password' => $password,
                 'password_set' => false,
                 'utype' => 'USR',
                 'role' => $role,
@@ -304,7 +308,7 @@ class UserSeeder extends Seeder
                 'name' => $name,
                 'email' => $employeeEmail,
                 'email_verified_at' => now(),
-                'password' => Hash::make('password123'),
+                'password' => $password,
                 'password_set' => false,
                 'utype' => 'USR',
                 'role' => $role,
@@ -331,7 +335,7 @@ class UserSeeder extends Seeder
                 'name' => $name,
                 'email' => $nonEmployeeEmail,
                 'email_verified_at' => now(),
-                'password' => Hash::make('password123'),
+                'password' => $password,
                 'password_set' => false,
                 'utype' => 'USR',
                 'role' => $role,

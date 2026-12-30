@@ -2,9 +2,7 @@
 
 namespace App\Services\User\Reservations;
 
-use App\Models\Availability;
 use App\Models\Payment;
-use Carbon\Carbon;
 
 class SharedRoomBooking extends Booking
 {
@@ -15,23 +13,9 @@ class SharedRoomBooking extends Booking
         $price = $this->defaultPrice($details, 'individual');
         $dateFrom = $details->get('date_from');
         $dateTo = $details->get('date_to');
-        $quantity = max(1, (int) array_sum($details->get('internal_quantity', [])));
-
-        $availabilities = $this->availabilityPerDay($dateFrom, $dateTo, function (string $day) use ($details, $room, $quantity) {
-            $remaining = $this->remainingOn($details, $room, $day, (int) $room->capacity) - $quantity;
-
-            if ($remaining < 0) {
-                throw new \Exception('There are not enough places left on ' . Carbon::parse($day)->format('M j, Y') . '.');
-            }
-
-            return Availability::create([
-                'facility_id' => $details->facility->id,
-                'facility_attribute_id' => $room->id,
-                'remaining_capacity' => $remaining,
-                'date_from' => $day,
-                'date_to' => $day,
-            ]);
-        });
+        $prices = $this->selectedPrices($details, $price);
+        $quantity = array_sum(array_column($prices, 1));
+        $availabilities = $this->takePerDay($details, $room, $dateFrom, $dateTo, $quantity);
 
         $payment = $this->createPayment($details, $availabilities->first(), $quantity);
 
@@ -42,7 +26,7 @@ class SharedRoomBooking extends Booking
             ]);
         }
 
-        $transactions = $availabilities->flatMap(fn ($availability) => $this->createSelectedPriceTransactions($details, $payment, $availability, $room, $price));
+        $transactions = $availabilities->flatMap(fn ($availability) => $this->createSelectedPriceTransactions($details, $payment, $availability, $room, $prices));
 
         $this->requestQualificationApproval($details, $availabilities->first());
 

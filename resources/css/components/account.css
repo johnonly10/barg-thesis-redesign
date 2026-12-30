@@ -1,29 +1,23 @@
 /* Sign-in and account pages of the customer. */
-.auth-page { display: grid; min-height: 70vh; padding: 40px 16px; place-items: center; }
+.auth-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100svh - var(--header-height)); }
+.auth-page__photo { background: url("../../images/campus.webp") center / cover; }
 
-.auth-card {
-    width: 100%;
-    max-width: 460px;
-    padding: 32px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-    box-shadow: var(--shadow);
-}
-
-.auth-card--wide { max-width: 760px; }
-.auth-card h1 { font-size: 24px; text-align: center; }
-.auth-card__text { margin: 6px 0 22px; color: var(--color-muted); text-align: center; }
+.auth-card { align-self: center; justify-self: center; width: 100%; max-width: 500px; padding: 48px 32px; }
+.auth-page:has(.auth-card--wide) { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 16px 64px; }
+.auth-page:has(.auth-card--wide) .auth-page__photo { display: none; }
+.auth-card--wide { max-width: 780px; }
+.auth-card h1 { font-size: clamp(30px, 3vw, 38px); }
+.auth-card__text { margin: 8px 0 24px; }
 .auth-card > h1 + :not(.auth-card__text) { margin-top: 22px; }
-.auth-card__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; font-size: 14px; }
-.auth-card__foot { margin-top: 20px; font-size: 14px; text-align: center; }
+.auth-card__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; font-size: 15px; }
+.auth-card__foot { margin-top: 22px; font-size: 15px; }
 .auth-card__divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--color-muted); font-size: 13px; }
 .auth-card__divider::before,
 .auth-card__divider::after { content: ""; flex: 1; height: 1px; background: var(--color-border); }
-.auth-card__logos { display: flex; justify-content: center; gap: 16px; margin-bottom: 16px; }
+.auth-card__logos { display: flex; gap: 16px; margin-bottom: 16px; }
 .auth-card__logos img { width: auto; height: 64px; }
 
-.policy { max-height: 46vh; margin-bottom: 18px; padding: 18px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface-alt); font-size: 14px; }
+.policy { max-height: 46vh; margin-bottom: 18px; padding: 18px; overflow-y: auto; background: var(--color-surface-alt); font-size: 15px; }
 .policy :is(h2, h3, h4) { margin: 16px 0 6px; font-size: 16px; }
 .policy ul { padding-left: 20px; }
 .policy ul li { list-style: disc; }
@@ -45,10 +39,10 @@
 /* Account frame ----------------------------------------------------------- */
 .account {
     display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-columns: 230px minmax(0, 1fr);
     align-items: start;
-    gap: 24px;
-    padding-top: 32px;
+    gap: 24px clamp(32px, 5vw, 72px);
+    padding-top: 8px;
     padding-bottom: 48px;
 }
 
@@ -58,10 +52,7 @@
 .account__content > .wg-box { margin-bottom: 20px; }
 
 .account-nav {
-    padding: 8px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
 }
 
 .account-nav__link {
@@ -70,19 +61,19 @@
     gap: 12px;
     width: 100%;
     min-height: 44px;
-    padding: 8px 12px;
+    padding: 8px 0;
     border: 0;
-    border-radius: var(--radius);
+    border-bottom: 1px solid var(--color-border);
     background: none;
     color: var(--color-text);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
     text-align: left;
 }
 
-.account-nav__link i { width: 18px; text-align: center; }
-.account-nav__link:hover { background: var(--color-neutral-soft); color: var(--color-heading); }
-.account-nav__link.is-active { background: var(--color-primary-soft); color: var(--color-primary-dark); }
+.account-nav__link i { width: 20px; color: var(--color-primary); text-align: center; }
+.account-nav__link:hover { color: var(--color-title); }
+.account-nav__link.is-active { box-shadow: 0 2px 0 var(--color-accent); color: var(--color-title); font-weight: 600; }
 
 /* Records: orders and reservations ---------------------------------------- */
 .record-card__head,
@@ -94,9 +85,9 @@
     gap: 10px 16px;
 }
 
-.record-card__head h2 { font-size: 17px; overflow-wrap: anywhere; }
-.record-card__head p { color: var(--color-muted); font-size: 14px; }
-.record-card__foot { align-items: center; padding-top: 14px; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 13px; }
+.record-card__head h2 { font-size: 22px; overflow-wrap: anywhere; }
+.record-card__head p { color: var(--color-muted); font-size: 15px; }
+.record-card__foot { align-items: center; padding-top: 14px; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 14px; }
 
 .detail-list {
     display: grid;
@@ -104,10 +95,10 @@
     gap: 14px 20px;
 }
 
-.detail-list dt { color: var(--color-muted); font-size: 13px; font-weight: 500; }
+.detail-list dt { color: var(--color-muted); font-size: 14px; font-weight: 400; }
 .detail-list dd { margin: 0; color: var(--color-heading); font-weight: 500; overflow-wrap: anywhere; }
 .amount,
-.detail-list dd.amount { color: var(--color-primary); font-weight: 700; white-space: nowrap; }
+.detail-list dd.amount { color: var(--color-heading); font-weight: 600; white-space: nowrap; }
 
 .item-list summary { padding: 6px 0; color: var(--color-primary); font-size: 14px; font-weight: 600; cursor: pointer; }
 .item-list__row { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid var(--color-border); }
@@ -143,7 +134,7 @@
 .price-list dd { margin: 0; color: var(--color-heading); font-weight: 600; white-space: nowrap; }
 .price-list__total { border-top: 1px solid var(--color-border); font-size: 17px; }
 .price-list__total dt { color: var(--color-heading); font-weight: 600; }
-.price-list__total dd { color: var(--color-primary); font-weight: 700; }
+.price-list__total dd { color: var(--color-heading); font-size: 20px; font-weight: 600; }
 
 /* Profile ----------------------------------------------------------------- */
 .profile-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--color-border); }
@@ -160,7 +151,7 @@
     width: 100%;
     max-width: 460px;
     padding: 24px;
-    border: 2px dashed var(--color-border-strong);
+    border: 1px dashed var(--color-border-strong);
     border-radius: var(--radius-lg);
     background: var(--color-surface-alt);
     text-align: center;
@@ -173,7 +164,7 @@
 .contact-form { max-width: 640px; margin: 0 auto; }
 
 /* Cart -------------------------------------------------------------------- */
-.cart { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; gap: 24px; }
+.cart { display: grid; grid-template-columns: minmax(0, 1fr) 380px; align-items: start; gap: 32px clamp(32px, 4vw, 64px); }
 .cart > .wg-box { margin: 0; }
 .cart__actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
@@ -203,15 +194,19 @@
     .cart { grid-template-columns: minmax(0, 1fr); }
     .account { gap: 16px; padding-top: 16px; }
     .account__side { position: static; min-width: 0; }
-    .account-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
-    .account-nav__link { width: auto; white-space: nowrap; }
+    .account-nav { display: flex; gap: 22px; border-top: 0; border-bottom: 1px solid var(--color-border); overflow-x: auto; scrollbar-width: thin; }
+    .account-nav__link { width: auto; border: 0; white-space: nowrap; }
 }
 
 @media (max-width: 480px) {
-    .auth-page { padding: 20px 12px; }
-    .auth-card { padding: 22px 18px; }
     .recent-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
     .recent-row .badge { grid-column: 2; }
     .recent-row > :first-child { grid-row: span 2; }
     .cart-table .variant-form { min-width: 0; }
+}
+
+@media (max-width: 860px) {
+    .auth-page { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .auth-page__photo { height: 150px; background-position: center 65%; }
+    .auth-card { padding: 28px clamp(16px, 4.4vw, 64px) 56px; }
 }

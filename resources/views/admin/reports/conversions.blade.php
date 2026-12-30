@@ -14,9 +14,9 @@
             </x-admin.page-header>
 
             <div class="stat-grid">
-                <x-stat-card label="Visits" :value="number_format($visits)" icon="icon-users" />
+                <x-stat-card label="Visits" :value="number_format($visits)" />
                 @foreach ($others as $label => $total)
-                    <x-stat-card :label="$label" :value="number_format($total)" icon="icon-activity" tone="info" />
+                    <x-stat-card :label="$label" :value="number_format($total)" tone="info" />
                 @endforeach
             </div>
 

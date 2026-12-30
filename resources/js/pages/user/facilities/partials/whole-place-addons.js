@@ -876,8 +876,7 @@ function initializeAddonsScript() {
     const acc = document.querySelectorAll('.accordion-collapse');
     acc.forEach(a => {
         a.addEventListener('shown.bs.collapse', function() {
-            const id = this.id.replace('perUnitCollapse', '').replace('perNightCollapse', '')
-                .replace('perItemCollapse', '').replace('flatRateCollapse', '');
+            const id = this.id.match(/\d+/)[0];
             const c = window.addonCalendars[id];
             if (c) {
                 setTimeout(() => {

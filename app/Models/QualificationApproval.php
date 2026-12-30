@@ -30,14 +30,11 @@ class QualificationApproval extends Model
 
     public function getQualificationUrlAttribute()
     {
-        if ($this->qualification) {
-            return asset('storage/' . $this->qualification);
-        }
-        return null;
+        return $this->qualification ? route('documents.qualification', $this) : null;
     }
 
     public function hasQualificationFile()
     {
-        return !empty($this->qualification) && Storage::disk('public')->exists($this->qualification);
+        return !empty($this->qualification) && Storage::disk('local')->exists($this->qualification);
     }
 }

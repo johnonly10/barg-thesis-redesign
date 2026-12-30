@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 
 class UpdateAdminProfileRequest extends AdminRequest
 {
@@ -13,7 +14,7 @@ class UpdateAdminProfileRequest extends AdminRequest
 
         if ($this->filled('password') || $this->filled('current_password') || $this->filled('password_confirmation')) {
             $rules['current_password'] = ['required', 'string'];
-            $rules['password'] = ['required', 'string', 'min:8', 'confirmed'];
+            $rules['password'] = ['required', 'string', Password::defaults(), 'confirmed'];
         }
 
         return $rules;

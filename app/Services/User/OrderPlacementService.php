@@ -12,6 +12,8 @@ use App\Services\Shared\NotificationService;
 use App\Services\Shared\PromotionService;
 use App\Services\Shared\StockService;
 use Carbon\Carbon;
+use Illuminate\Contracts\Cache\LockTimeoutException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 
@@ -49,11 +51,7 @@ class OrderPlacementService
             throw new \Exception('Invalid time slot selected.');
         }
 
-        if ($this->remainingSlots($date)[$timeSlot] <= 0) {
-            throw new \Exception('Selected time slot is fully booked.');
-        }
-
-        $order = DB::transaction(function () use ($user, $date, $timeSlot, $shownTotal) {
+        $save = fn () => DB::transaction(function () use ($user, $date, $timeSlot, $shownTotal) {
             // Two customers cannot take the last use of a promotion at the same time.
             Promotion::running()->where('kind', '!=', 'sale')->lockForUpdate()->pluck('id');
             $this->promotions->refresh();
@@ -96,6 +94,19 @@ class OrderPlacementService
 
             return $order;
         });
+
+        try {
+            // Orders for one slot are saved one after the other, so that two customers cannot take its last place.
+            $order = Cache::lock("pick-up-slot:{$date}:{$timeSlot}", 30)->block(10, function () use ($date, $timeSlot, $save) {
+                if ($this->remainingSlots($date)[$timeSlot] <= 0) {
+                    throw new \Exception('Selected time slot is fully booked.');
+                }
+
+                return $save();
+            });
+        } catch (LockTimeoutException) {
+            throw new \Exception('Many customers are ordering for this time slot. Please try again.');
+        }
 
         $this->notifications->sendOrderPlace($user, $order);
 

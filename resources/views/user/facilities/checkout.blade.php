@@ -74,7 +74,7 @@
                     </dl>
                 </section>
 
-                <section class="wg-box">
+                <section class="wg-box action-panel">
                     <h2>Requirements &amp; Documents</h2>
                     @if ($facility->requirements)
                         <a href="{{ asset('storage/facilities/' . basename($facility->requirements)) }}" download class="btn btn-outline-primary">

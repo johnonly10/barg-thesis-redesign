@@ -17,7 +17,7 @@
 .product-image {
     width: 50px;
     height: 50px;
-    border-radius: var(--border-radius);
+    border-radius: var(--radius);
     object-fit: cover;
 }
 
@@ -29,7 +29,7 @@
 
 .product-name {
     font-weight: 600;
-    color: #2d3748;
+    color: var(--color-heading);
 }
 
 /* Bulk Actions */

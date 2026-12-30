@@ -1,27 +1,27 @@
 .text-gray-900 {
-    color: #0f172a !important;
+    color: var(--color-heading) !important;
 }
 
 .text-gray-800 {
-    color: #1e293b !important;
+    color: var(--color-heading) !important;
 }
 
 .text-gray-700 {
-    color: #334155 !important;
+    color: var(--color-text) !important;
 }
 
 .text-gray-600 {
-    color: #475569 !important;
+    color: var(--color-text) !important;
 }
 
 .text-gray-500 {
-    color: #64748b !important;
+    color: var(--color-muted) !important;
 }
 
 .text-gray-400 {
-    color: #94a3b8 !important;
+    color: var(--color-muted) !important;
 }
 
 .border-gray-300 {
-    border-color: #cbd5e1 !important;
+    border-color: var(--color-border-strong) !important;
 }

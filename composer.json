@@ -10,7 +10,7 @@
     "require": {
         "php": "^8.2",
         "barryvdh/laravel-dompdf": "^3.0",
-        "intervention/image-laravel": "*",
+        "intervention/image-laravel": "^1.5",
         "laravel/framework": "^11.9",
         "laravel/reverb": "^1.0",
         "laravel/socialite": "^5.15",

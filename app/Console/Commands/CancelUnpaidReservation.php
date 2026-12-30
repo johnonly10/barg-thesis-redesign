@@ -25,9 +25,10 @@ class CancelUnpaidReservation extends \Illuminate\Console\Command
 
         foreach ($due as $reservation) {
             try {
-                $reservations->cancel($reservation);
-                $this->info("✓ Canceled Reservation #{$reservation->id} (User: {$reservation->user->name})");
-                $canceledCount++;
+                if ($reservations->cancel($reservation)) {
+                    $this->info("✓ Canceled Reservation #{$reservation->id} (User: {$reservation->user->name})");
+                    $canceledCount++;
+                }
             } catch (\Exception $e) {
                 $this->error("✗ Failed to cancel Reservation #{$reservation->id}: " . $e->getMessage());
             }

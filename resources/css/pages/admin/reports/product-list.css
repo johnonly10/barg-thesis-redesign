@@ -33,11 +33,11 @@
 }
 
 .variant-row {
-    background-color: #fafbfe;
+    background-color: var(--color-surface-alt);
 }
 
 .variant-row:hover {
-    background-color: #f1f5fd !important;
+    background-color: var(--color-surface-alt) !important;
 }
 
 .variant-value {

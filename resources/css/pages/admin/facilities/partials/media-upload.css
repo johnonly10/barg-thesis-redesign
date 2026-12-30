@@ -17,6 +17,6 @@
 
 #galUpload.has-images {
     margin-top: 10px;
-    border-top: 1px dashed #ddd;
+    border-top: 1px dashed var(--color-border);
     padding-top: 10px;
 }

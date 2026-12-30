@@ -9,10 +9,14 @@ use App\Models\Facility;
 use App\Models\Payment;
 use App\Models\QualificationApproval;
 use App\Models\User;
+use App\Services\Shared\ReservationCancellationService;
+use App\Services\Shared\UnpaidReservationService;
+use App\Services\User\Reservations\ReservationPlacementService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class ReservationTest extends TestCase
@@ -28,6 +32,7 @@ class ReservationTest extends TestCase
         parent::setUp();
         Notification::fake();
         Storage::fake('public');
+        Storage::fake('local');
 
         $this->user = $this->customer();
         $this->admin = $this->admin();
@@ -128,6 +133,10 @@ class ReservationTest extends TestCase
             $line = $reservation->transactionReservations()->create(['availability_id' => $day->id, 'user_id' => $this->user->id, 'price_id' => $price->id, 'quantity' => $quantity, 'status' => 'pending']);
         }
 
+        $other = $pool->availabilities()->create(['facility_attribute_id' => $attribute->id, 'date_from' => '2030-05-01', 'date_to' => '2030-05-01', 'remaining_capacity' => 35]);
+        Payment::create(['availability_id' => $other->id, 'user_id' => $this->user->id, 'status' => 'reserved', 'total_price' => 1000])
+            ->transactionReservations()->create(['availability_id' => $other->id, 'user_id' => $this->user->id, 'price_id' => $price->id, 'quantity' => 10, 'status' => 'reserved']);
+
         $addon = fn (string $name, bool $refundable) => $pool->addons()->create(['user_id' => $this->admin->id, 'name' => $name, 'price_type' => 'per_item', 'base_price' => 400, 'quantity' => 5, 'is_refundable' => $refundable])->id;
         $speakers = AddonReservation::create(['addon_id' => $speakerId = $addon('Speakers', false), 'quantity' => 2, 'remaining_quantity' => 3, 'date_from' => '2030-05-01', 'date_to' => '2030-05-01']);
         $cleaning = AddonReservation::create(['addon_id' => $cleaningId = $addon('Cleaning', true)]);
@@ -142,6 +151,7 @@ class ReservationTest extends TestCase
     {
         $this->assertSame('canceled', $reservation->fresh()->status);
         $this->assertEquals(40, $reservation->availability()->first()->remaining_capacity, 'Exactly the five booked places come back.');
+        $this->assertEquals([40, 40], $reservation->availability->facility->availabilities()->pluck('remaining_capacity')->all(), 'Every record of the day shows it.');
         $this->assertSame(['forfeit', 'forfeit'], AddonTransaction::pluck('status')->all());
         $this->assertNull($speakers->fresh()->date_from, 'The speakers can be booked again on that day.');
         $this->assertSame('forfeit', $fee->fresh()->status);
@@ -163,6 +173,108 @@ class ReservationTest extends TestCase
         $this->setStatus($reservation, ['status' => 'canceled', 'cancellation_reason' => 'Typhoon'])->assertOk();
 
         $this->assertReleasedOnce($reservation, $fee, $speakers);
+    }
+
+    /** A place with three beds or tickets, two days in a row. */
+    private function smallPlace(string $type): Facility
+    {
+        $place = Facility::create([
+            'created_by' => $this->admin->id, 'name' => 'Small', 'slug' => 'small', 'facility_type' => $type, 'description' => 'Small',
+            'rules_and_regulations' => '1. Quiet', 'requirements' => 'facilities/requirements.pdf', 'image' => 'facilities/small.jpg',
+        ]);
+        $place->facilityAttributes()->create($type === 'individual' ? ['room_name' => 'Room 1', 'capacity' => 3] : ['whole_capacity' => 3]);
+        $place->prices()->create(['name' => 'Person', 'value' => 100, 'price_type' => 'individual']);
+        $place->prices()->create(['name' => 'Everything', 'value' => 900, 'price_type' => 'whole']);
+
+        return $place;
+    }
+
+    private function take(Facility $place, int $people = 1, string $from = '2030-05-01', bool $whole = false): Payment|string
+    {
+        $price = $place->prices()->where('price_type', 'individual')->value('id');
+
+        try {
+            return app(ReservationPlacementService::class)->place($this->user, [
+                'facility_id' => $place->id, 'facility_attribute_id' => $place->facilityAttributes()->value('id'),
+                'date_from' => $from, 'date_to' => '2030-05-02', 'booking_type' => $whole ? 'whole' : 'shared',
+                'price_id' => $price, 'internal_quantity' => $place->facility_type === 'both' && ! $whole ? [$price => $people] : [],
+            ], 'qualifications/id.pdf', null);
+        } catch (\Exception $e) {
+            return $e->getMessage();
+        }
+    }
+
+    private function left(Facility $place, string $day = '2030-05-01'): array
+    {
+        return $place->availabilities()->whereDate('date_from', $day)->pluck('remaining_capacity')->unique()->map(fn ($left) => (int) $left)->values()->all();
+    }
+
+    #[DataProvider('sharedTypes')]
+    public function test_a_canceled_booking_frees_exactly_its_own_places(string $type): void
+    {
+        $place = $this->smallPlace($type);
+        $bookings = [$this->take($place), $this->take($place), $this->take($place, from: '2030-05-02')];
+        $this->assertSame([[1], [0]], [$this->left($place), $this->left($place, '2030-05-02')]);
+        $this->assertStringContainsString('not enough places left on May 2, 2030', $this->take($place));
+
+        // First the oldest booking, then the newest one
+        foreach ([$bookings[0], $bookings[2]] as $booking) {
+            $this->assertTrue(app(ReservationCancellationService::class)->cancel($booking));
+            $this->assertFalse(app(ReservationCancellationService::class)->cancel($booking->fresh()), 'Only once.');
+            $this->assertSame([1], $this->left($place, '2030-05-02'));
+            $this->assertInstanceOf(Payment::class, $this->take($place));
+            $this->assertSame([0], $this->left($place, '2030-05-02'));
+            $this->assertIsString($this->take($place));
+        }
+
+        $this->assertSame(3, Payment::where('status', '!=', 'canceled')->count());
+    }
+
+    public static function sharedTypes(): array
+    {
+        return ['dormitory' => ['individual'], 'pool' => ['both']];
+    }
+
+    public function test_the_whole_place_and_single_places_exclude_each_other(): void
+    {
+        $place = $this->smallPlace('both');
+        $group = $this->take($place, 2);
+        $this->assertSame([1], $this->left($place));
+        $this->assertStringContainsString('already reserved', $this->take($place, whole: true));
+
+        app(ReservationCancellationService::class)->cancel($group);
+        $whole = $this->take($place, whole: true);
+        $this->assertSame([0], $this->left($place));
+        $this->assertIsString($this->take($place));
+
+        app(ReservationCancellationService::class)->cancel($whole);
+        $this->assertSame([3], $this->left($place));
+    }
+
+    public function test_the_counted_places_are_corrected_and_old_stays_keep_their_days(): void
+    {
+        $place = $this->smallPlace('individual');
+        $this->take($place);
+        // An old stay of one person whose second day is not linked to the booking
+        $place->availabilities()->create(['facility_attribute_id' => $place->facilityAttributes()->value('id'), 'date_from' => '2030-05-02', 'date_to' => '2030-05-02', 'remaining_capacity' => 1]);
+        $place->availabilities()->whereDate('date_from', '2030-05-01')->update(['remaining_capacity' => 0]);
+
+        $this->artisan('reservations:recount-places --dry-run')->expectsOutputToContain('2 records are wrong')->assertSuccessful();
+        $this->assertSame([0], $this->left($place));
+        $this->artisan('reservations:recount-places')->assertSuccessful();
+        $this->assertSame([2], $this->left($place));
+
+        $this->assertInstanceOf(Payment::class, $this->take($place));
+        $this->assertIsString($this->take($place), 'The place of the old stay is still taken.');
+    }
+
+    public function test_a_reservation_paid_in_the_meantime_is_not_canceled_automatically(): void
+    {
+        $booking = $this->take($this->smallPlace('individual'));
+        Payment::whereKey($booking->id)->update(['status' => 'reserved']);
+
+        $this->assertFalse(app(UnpaidReservationService::class)->cancel($booking));
+        $this->assertSame('reserved', $booking->fresh()->status);
     }
 
     public function test_only_a_running_rental_period_can_start_in_the_past(): void

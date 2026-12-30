@@ -49,12 +49,7 @@ class OrderController extends Controller
 
     public function updateStatus(UpdateOrderStatusRequest $request)
     {
-        $this->orders->updateStatus(
-            Order::with('orderItems')->findOrFail($request->order_id),
-            $request->order_status,
-            $request->canceled_reason,
-            $request->user()
-        );
+        $this->orders->cancel(Order::findOrFail($request->order_id), $request->canceled_reason, $request->user());
 
         return back()->with('status', 'Status updated successfully!');
     }

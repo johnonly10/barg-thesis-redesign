@@ -9,6 +9,6 @@
         @endif
     </div>
     @if ($link)
-        <a href="{{ $link }}" class="section-heading__link">{{ $linkText }} <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="{{ $link }}" class="section-heading__link">{{ $linkText }}</a>
     @endif
 </div>

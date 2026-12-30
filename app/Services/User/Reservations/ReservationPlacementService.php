@@ -5,11 +5,14 @@ namespace App\Services\User\Reservations;
 use App\Models\Facility;
 use App\Models\Payment;
 use App\Models\User;
+use App\Services\Shared\AvailabilityService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 
 class ReservationPlacementService
 {
+    public function __construct(private AvailabilityService $availabilities) {}
+
     /**
      * Save the reservation. Everything is rolled back when a step fails.
      *
@@ -25,17 +28,21 @@ class ReservationPlacementService
                 throw new \Exception('This facility is under maintenance and cannot be reserved at the moment.');
             }
 
-            return app($this->bookingFor($facility, $data['booking_type'] ?? null))
+            $payment = app($this->bookingFor($facility, $data['booking_type'] ?? null))
                 ->book(new ReservationDetails($user, $facility, $data, $qualificationPath, $discountProofPath));
+            $this->availabilities->refreshReservation($payment);
+
+            return $payment;
         });
     }
 
     /**
-     * Store an attachment of the reservation form on the public disk.
+     * Store an attachment of the reservation form on the private disk. The name is random and the extension
+     * comes from the content, because a customer could name a file so that it runs as a page in the browser.
      */
-    public function storeAttachment(?UploadedFile $file, string $folder, string $prefix): ?string
+    public function storeAttachment(?UploadedFile $file, string $folder): ?string
     {
-        return $file?->storeAs($folder, $prefix . '_' . $file->getClientOriginalName(), 'public') ?: null;
+        return $file?->store($folder, 'local') ?: null;
     }
 
     /** @return class-string<Booking> */

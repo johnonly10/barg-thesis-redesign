@@ -131,7 +131,7 @@
                             <div class="profile-image-container mb-4">
                                 <img id="profile-image" src="{{ $user->profile_image_url }}" alt="Profile Image"
                                     class="rounded-circle profile-image"
-                                    style="width: 200px; height: 200px; object-fit: cover; border: 3px solid #007bff; cursor: pointer;">
+                                    style="width: 200px; height: 200px; object-fit: cover; border: 1px solid var(--color-border-strong); cursor: pointer;">
 
                                 <div class="image-overlay"
                                     style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s;     background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(0,0,0,0.5));">

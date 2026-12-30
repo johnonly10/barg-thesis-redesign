@@ -8,7 +8,7 @@
 
 .variant-attribute-name {
     font-weight: 600;
-    color: #333;
+    color: var(--color-text);
     margin-bottom: 4px;
 }
 
@@ -16,7 +16,7 @@
     display: flex;
     justify-content: space-between;
     font-size: 0.9em;
-    color: #666;
+    color: var(--color-text);
 }
 
 .variant-value {
@@ -25,7 +25,7 @@
 }
 
 .variant-value:hover {
-    color: #28a745;
+    color: var(--color-primary);
 }
 
 /* Date range inputs */
@@ -42,7 +42,7 @@
 .date-range-inputs input {
     flex: 1;
     padding: 6px 10px;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--color-border);
     border-radius: 4px;
 }
 

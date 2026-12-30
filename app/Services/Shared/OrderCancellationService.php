@@ -3,6 +3,7 @@
 namespace App\Services\Shared;
 
 use App\Models\Order;
+use App\Models\User;
 use App\Notifications\OrderCanceledNotification;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -25,22 +26,40 @@ class OrderCancellationService
     }
 
     /**
-     * Cancel an unclaimed order, put its items back in stock and tell the customer.
+     * Its transaction stays unpaid: that is what lets the customer book the order again.
      */
-    public function cancelUnclaimed(Order $order): void
+    public function cancelUnclaimed(Order $order): bool
     {
-        DB::transaction(function () use ($order) {
+        return $this->cancel($order, self::UNCLAIMED_REASON);
+    }
+
+    /**
+     * Cancel a reserved order, put its items back in stock and tell the customer. A paid order is final.
+     *
+     * @param  User|null  $admin  who cancels it, null when the system does
+     * @return bool false when the order was paid or canceled already
+     */
+    public function cancel(Order $order, string $reason, ?User $admin = null): bool
+    {
+        return DB::transaction(function () use ($order, $reason, $admin) {
+            $order = Order::lockForUpdate()->findOrFail($order->id);
+
+            if ($order->status !== 'reserved' || $order->transaction?->status === 'paid') {
+                return false;
+            }
+
             $this->stock->restoreForOrder($order);
 
             $order->update([
                 'status' => 'canceled',
                 'canceled_date' => now(),
-                'canceled_reason' => self::UNCLAIMED_REASON,
-                'updated_by' => null,
+                'canceled_reason' => $reason,
+                'updated_by' => $admin?->id,
             ]);
 
-            $order->transaction?->update(['status' => 'canceled']);
             $order->user?->notify(new OrderCanceledNotification($order));
+
+            return true;
         });
     }
 }

@@ -1,38 +1,58 @@
-/* Design tokens of the whole system. The admin and customer sides only differ in accent colour. */
+/* Design tokens of the whole system: a white page, CvSU green for headings and actions, gold only as a highlight. */
+@import "@fontsource/spectral/latin-500.css";
+@import "@fontsource/spectral/latin-600.css";
+@import "@fontsource-variable/public-sans/wght.css";
+
 :root {
-    --color-primary: #2275fc;
-    --color-primary-dark: #1a5fd0;
-    --color-primary-soft: #eaf2ff;
-    --color-success: #15803d;
-    --color-success-soft: #e7f6ec;
-    --color-warning: #a16207;
-    --color-warning-soft: #fdf3d7;
-    --color-danger: #c62828;
-    --color-danger-soft: #fdeaea;
-    --color-info: #0e7490;
-    --color-info-soft: #e2f5f9;
-    --color-neutral: #475569;
-    --color-neutral-soft: #eef2f6;
+    /* Bootstrap utilities in the same colours; "primary" is the blue of a running status. */
+    --bs-primary-rgb: 47, 111, 179;
+    --bs-success-rgb: 47, 158, 100;
+    --bs-warning-rgb: 208, 154, 18;
+    --bs-danger-rgb: 179, 54, 44;
+    --bs-info-rgb: 47, 111, 179;
 
-    --color-heading: #111827;
-    --color-text: #475569;
-    --color-muted: #64748b;
-    --color-border: #e2e8f0;
-    --color-border-strong: #cbd5e1;
+    --font-title: "Spectral", Georgia, serif;
+    --font-text: "Public Sans Variable", system-ui, sans-serif;
+
+    --color-primary: #0c6b3d;
+    --color-primary-dark: #0a5430;
+    --color-primary-soft: #eaf4ee;
+    --color-accent: #e9b526;
+    --color-accent-dark: #8a6400;
+    --color-accent-soft: #fdf6e0;
+    --color-success: #17713b;
+    --color-success-soft: #e6f4eb;
+    --color-warning: #875a00;
+    --color-warning-soft: #fdf3d6;
+    --color-danger: #b3261e;
+    --color-danger-soft: #fbebea;
+    --color-info: #1f5a8c;
+    --color-info-soft: #e8f0f8;
+    --color-neutral: #47574e;
+    --color-neutral-soft: #eff4f1;
+
+    --color-title: #0c5432;
+    --color-heading: #1c2b23;
+    --color-text: #43534a;
+    --color-muted: #5b6c62;
+    --color-border: #dde7e1;
+    --color-border-strong: #b5c7bc;
     --color-surface: #fff;
-    --color-surface-alt: #f8fafc;
-    --color-page: #f2f7fb;
+    --color-surface-alt: #f4f8f5;
+    --color-page: #fff;
 
-    --radius-sm: 6px;
-    --radius: 10px;
-    --radius-lg: 14px;
+    /* Controls are slightly rounded, photos and panels are square. */
+    --radius-sm: 4px;
+    --radius: 5px;
+    --radius-lg: 0;
     --radius-pill: 999px;
 
-    --shadow-sm: 0 1px 2px rgb(15 23 42 / 6%);
-    --shadow: 0 1px 3px rgb(15 23 42 / 8%), 0 4px 16px rgb(15 23 42 / 4%);
-    --shadow-lg: 0 12px 32px rgb(15 23 42 / 16%);
+    --shadow-sm: none;
+    --shadow: 0 2px 10px rgb(16 48 31 / 10%);
+    --shadow-lg: 0 14px 40px rgb(16 48 31 / 14%);
 
-    --control-height: 42px;
+    --control-height: 46px;
     --transition: 160ms ease;
-    --focus-ring: 0 0 0 3px rgb(34 117 252 / 22%);
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --focus-ring: 0 0 0 3px rgb(12 107 61 / 22%);
 }

@@ -13,7 +13,7 @@
         $sold = (int) $product->sold_count;
     @endphp
 
-    <x-header :title="last($breadcrumbs)['label']" :breadcrumbs="$breadcrumbs" />
+    <x-header :title="last($breadcrumbs)['label']" :breadcrumbs="$breadcrumbs" compact />
 
     <main class="container page-section">
         <x-flash />
@@ -42,7 +42,7 @@
                 <x-reviews :reviews="$reviews" :action="route('reviews.product', $product)" verified="Verified buyer" />
             </div>
 
-            <div class="wg-box product__buy">
+            <div class="wg-box action-panel product__buy">
                 <div>
                     <div class="product__top">
                         <a href="{{ route('shop.index', ['categories' => $product->category->id]) }}">{{ $product->category->name }}</a>

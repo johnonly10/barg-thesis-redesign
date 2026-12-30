@@ -10,22 +10,22 @@
 }
 
 .parent-row:hover {
-    background-color: #f8f9fa !important;
+    background-color: var(--color-surface-alt) !important;
 }
 
 .parent-row.expanded {
-    border-left: 3px solid #007bff;
-    background-color: #f0f7ff !important;
+    
+    background-color: var(--color-surface-alt) !important;
 }
 
 .child-row {
-    background-color: #fafbfc !important;
-    border-left: 3px solid #e9ecef;
+    background-color: var(--color-surface-alt) !important;
+    
     transition: all 0.3s ease;
 }
 
 .child-row:hover {
-    background-color: #f1f3f5 !important;
+    background-color: var(--color-surface-alt) !important;
 }
 
 .category-content {
@@ -51,12 +51,12 @@
 .toggle-icon {
     transition: transform 0.3s ease;
     font-size: 14px;
-    color: #6c757d;
+    color: var(--color-muted);
 }
 
 .parent-row.expanded .toggle-icon {
     transform: rotate(90deg);
-    color: #007bff;
+    color: var(--color-primary);
 }
 
 .toggle-placeholder {
@@ -69,14 +69,14 @@
     align-items: center;
     gap: 8px;
     margin-right: 8px;
-    color: #6c757d;
+    color: var(--color-muted);
     position: relative;
 }
 
 .child-line {
     width: 2px;
     height: 100%;
-    background-color: #dee2e6;
+    background-color: var(--color-border);
     position: absolute;
     left: -15px;
     top: 0;
@@ -113,8 +113,8 @@
     width: 40px;
     height: 40px;
     object-fit: cover;
-    border-radius: 8px;
-    border: 2px solid #e9ecef;
+    border-radius: var(--radius);
+    border: 2px solid var(--color-border);
 }
 
 .child-content .image img {

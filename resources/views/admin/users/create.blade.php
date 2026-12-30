@@ -158,7 +158,6 @@
                 @csrf
                 <input type="hidden" name="form_type" value="admin">
                 <input type="hidden" name="role" value="employee">
-                <input type="hidden" name="password" value="cvsu-barg-password">
 
                 <div class="wg-box">
                     <div class="body-title mb-20 text-center">
@@ -201,12 +200,8 @@
                     @enderror
 
                     <fieldset class="password">
-                        <div class="body-title mb-10">Default Password</div>
-                        <div class="password-display-wrapper">
-                            <input class="mb-10" type="text" value="cvsu-barg-password" readonly
-                                style="background-color: #f8f9fa; cursor: not-allowed;">
-                            <small class="text-muted">This is the default password for new admins</small>
-                        </div>
+                        <div class="body-title mb-10">Password</div>
+                        <p class="text-muted mb-10">The new admin gets an e-mail with a link to choose a password.</p>
                     </fieldset>
 
                     <fieldset class="phone_number">

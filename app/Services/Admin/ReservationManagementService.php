@@ -127,25 +127,35 @@ class ReservationManagementService
     {
         $this->ensureQualificationAllows($reservation, $status);
 
-        $isCanceled = $status === 'canceled';
+        $changed = $status === 'canceled'
+            ? $this->cancellations->cancel($reservation, [
+                'canceled_at' => now(),
+                'cancellation_reason' => $reason ?? 'Manually canceled by admin',
+                'updated_by' => $admin->id,
+            ])
+            : $this->moveTo($reservation, $status, $admin);
 
-        DB::transaction(function () use ($reservation, $status, $reason, $admin, $isCanceled) {
-            if ($isCanceled) {
-                $this->cancellations->release($reservation);
-                $reservation->canceled_at = now();
-                $reservation->cancellation_reason = $reason ?? 'Manually canceled by admin';
-            }
+        if (! $changed) {
+            throw new ActionNotAllowedException(['error' => 'Somebody else has just changed this reservation. Please reload the page.'], 409);
+        }
 
-            $reservation->status = $status;
-            $reservation->updated_by = $admin->id;
-            $reservation->save();
-
-            $reservation->transactionReservations->each->update(['status' => $status]);
-        });
-
-        if ($isCanceled) {
+        if ($status === 'canceled') {
             $this->notifications->sendCanceledReservation($reservation->user, $reservation, false);
         }
+    }
+
+    private function moveTo(Payment $reservation, string $status, User $admin): bool
+    {
+        return DB::transaction(function () use ($reservation, $status, $admin) {
+            if (! in_array($status, Payment::lockForUpdate()->findOrFail($reservation->id)->nextStatuses(), true)) {
+                return false;
+            }
+
+            $reservation->update(['status' => $status, 'updated_by' => $admin->id]);
+            $reservation->transactionReservations->each->update(['status' => $status]);
+
+            return true;
+        });
     }
 
     /**

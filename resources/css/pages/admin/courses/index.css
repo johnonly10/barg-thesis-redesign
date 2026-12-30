@@ -4,7 +4,7 @@
 
 .archive-btn {
     background-color: rgba(231, 76, 60, 0.1);
-    color: #e74c3c;
+    color: var(--color-danger);
     border-radius: 50%;
 }
 

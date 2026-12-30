@@ -1,4 +1,4 @@
-{{-- Transparent navigation bar of the public site; behaviour in js/modules/site-header.js and site-search.js. --}}
+{{-- Navigation bar of the public site; behaviour in js/modules/site-header.js and site-search.js. --}}
 @php
     $cartCount = (int) Cart::instance('cart')->count();
     $user = Auth::user();
@@ -6,9 +6,7 @@
 
 <header class="site-header" id="siteHeader">
     <div class="container site-header__bar">
-        <a href="{{ route('home.index') }}" class="site-header__brand">
-            <img src="{{ asset('images/logo/BaRG-logo.png') }}" alt="BaRG home" width="48" height="48">
-        </a>
+        <x-navigation.brand />
 
         <div class="site-header__middle">
             <nav class="site-nav" id="navMenu" aria-label="Main">

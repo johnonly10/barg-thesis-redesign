@@ -4,10 +4,13 @@ namespace App\Services\Admin;
 
 use App\Models\Position;
 use App\Models\User;
+use App\Notifications\AccountCreatedNotification;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 
 class UserManagementService
 {
@@ -35,16 +38,17 @@ class UserManagementService
 
     /**
      * Create an admin or a customer account from the "add user" forms.
+     * Nobody knows its first password: the owner chooses one through the link of sendPasswordLink().
      */
-    public function create(array $data, bool $isAdmin, ?string $password = null): User
+    public function create(array $data, bool $isAdmin): User
     {
+        $data['password'] = Hash::make(Str::random(40));
+
         if ($isAdmin) {
-            $data['password'] = Hash::make('cvsu-barg-password');
             $data['utype'] = User::TYPE_ADMIN;
             $data['role'] = 'employee';
             $data['password_set'] = true;
         } else {
-            $data['password'] = Hash::make($password ?? 'defaultpassword');
             $data['utype'] = User::TYPE_USER;
             $data['password_set'] = false;
             $data['sex'] = 'male';
@@ -58,6 +62,17 @@ class UserManagementService
         $data['position_id'] = $this->positionIdFromName($data);
 
         return User::create($data);
+    }
+
+    /**
+     * E-mail the link to choose the first password. Returns false when the mail could not be sent; the account stays.
+     */
+    public function sendPasswordLink(User $user): bool
+    {
+        return rescue(fn () => Password::sendResetLink(
+            ['email' => $user->email],
+            fn (User $user, string $token) => $user->notify(new AccountCreatedNotification($token))
+        ) === Password::RESET_LINK_SENT, false);
     }
 
     /**

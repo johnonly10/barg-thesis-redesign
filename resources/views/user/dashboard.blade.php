@@ -5,10 +5,10 @@
 
 @section('account')
     <div class="stat-grid">
-        <x-stat-card label="Active orders" :value="$activeOrders" icon="fa-regular fa-bag-shopping" />
-        <x-stat-card label="Picked-up orders" :value="$pickedUpOrders" icon="fa-regular fa-circle-check" tone="success" />
-        <x-stat-card label="Active reservations" :value="$activeReservations" icon="fa-regular fa-calendar-check" tone="info" />
-        <x-stat-card label="Completed reservations" :value="$completedReservations" icon="fa-regular fa-flag-checkered" tone="success" />
+        <x-stat-card label="Active orders" :value="$activeOrders" />
+        <x-stat-card label="Picked-up orders" :value="$pickedUpOrders" tone="success" />
+        <x-stat-card label="Active reservations" :value="$activeReservations" tone="info" />
+        <x-stat-card label="Completed reservations" :value="$completedReservations" tone="success" />
     </div>
 
     <div class="quick-actions">

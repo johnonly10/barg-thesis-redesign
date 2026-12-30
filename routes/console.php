@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Schedule;
 //     $this->comment(Inspiring::quote());
 // })->purpose('Display an inspiring quote')->everyMinute();
 
-Schedule::command('orders:cancel-unpaid-orders')->everyMinute();
+Schedule::command('orders:cancel-unpaid-orders')->everyMinute()->withoutOverlapping()->when(fn () => config('site.auto_cancel_orders'));
 Schedule::command('reservations:cancel-unpaid-reservations')->everyMinute();
 // Schedule::command('orders:cancel-unpaid-orders')->dailyAt('02:00');
 Schedule::command('model:prune', ['--model' => [App\Models\SiteEvent::class]])->daily();

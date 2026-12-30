@@ -557,7 +557,7 @@
                                 <tr>
                                     <th>Discount Proof</th>
                                     <td>
-                                        <a href="{{ asset('storage/' . $reservation->discount_proof_path) }}"
+                                        <a href="{{ route('documents.payment-proof', $reservation) }}"
                                             target="_blank" class="btn btn-info btn-lg text-white">
                                             <i class="icon-download"></i> View Proof
                                         </a>
@@ -627,7 +627,7 @@
                                     <tr>
                                         <td>
                                             @if ($pd->discount_proof_path)
-                                                <a href="{{ asset('storage/' . $pd->discount_proof_path) }}"
+                                                <a href="{{ route('documents.discount-proof', $pd) }}"
                                                     target="_blank" class="btn btn-info btn-lg text-white">
                                                     <i class="icon-download"></i> View Document
                                                 </a>

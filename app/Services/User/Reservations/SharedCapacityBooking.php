@@ -2,8 +2,6 @@
 
 namespace App\Services\User\Reservations;
 
-use App\Models\Availability;
-use App\Models\FacilityAttribute;
 use App\Models\Payment;
 use App\Notifications\ReservationCreateNotification;
 
@@ -19,13 +17,8 @@ class SharedCapacityBooking extends CapacityBooking
         }
 
         $price = $this->defaultPrice($details, 'individual');
-        $quantity = $price->is_there_a_quantity ? array_sum($details->get('internal_quantity', [])) : 1;
-
-        $availabilities = $this->availabilityPerDay(
-            $details->get('date_from'),
-            $details->get('date_to'),
-            fn (string $day) => $this->takePlaces($details, $attribute, $day, $quantity)
-        );
+        $prices = $this->selectedPrices($details, $price);
+        $availabilities = $this->takePerDay($details, $attribute, $details->get('date_from'), $details->get('date_to'), array_sum(array_column($prices, 1)));
 
         $payment = $this->createPayment($details, $availabilities->first(), 1);
 
@@ -35,35 +28,11 @@ class SharedCapacityBooking extends CapacityBooking
 
         $details->user->notify(new ReservationCreateNotification($payment));
 
-        $transactions = $availabilities->flatMap(fn ($availability) => $this->createSelectedPriceTransactions($details, $payment, $availability, $attribute, $price));
+        $transactions = $availabilities->flatMap(fn ($availability) => $this->createSelectedPriceTransactions($details, $payment, $availability, $attribute, $prices));
 
         $this->requestQualificationApproval($details, $availabilities->first());
         $this->reserveAddons($details, $transactions);
 
         return $payment;
-    }
-
-    private function takePlaces(ReservationDetails $details, FacilityAttribute $attribute, string $day, $quantity): Availability
-    {
-        $latest = Availability::where('facility_id', $details->facility->id)
-            ->where('facility_attribute_id', $attribute->id)
-            ->where('date_from', $day)
-            ->where('date_to', $day)
-            ->orderBy('created_at', 'desc')
-            ->first();
-
-        $remaining = ($latest->remaining_capacity ?? $attribute->whole_capacity) - $quantity;
-
-        if ($remaining < 0) {
-            throw new \Exception('Not enough capacity available.');
-        }
-
-        return Availability::create([
-            'facility_id' => $details->facility->id,
-            'facility_attribute_id' => $attribute->id,
-            'remaining_capacity' => $remaining,
-            'date_from' => $day,
-            'date_to' => $day,
-        ]);
     }
 }

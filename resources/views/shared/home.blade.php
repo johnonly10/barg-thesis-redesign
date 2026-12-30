@@ -11,10 +11,10 @@
         'New Arrivals' => $newest,
     ], fn ($products) => $products->isNotEmpty());
     $reasons = [
-        ['fa-badge-check', 'Official CvSU merchandise', 'Sold by the BaRG Unit'],
-        ['fa-money-bill', 'Pay when you pick up', 'No online payment needed'],
-        ['fa-store', 'Pick up on campus', 'Monday to Thursday'],
-        ['fa-calendar-check', 'Reserve facilities online', 'Follow every step'],
+        'Official CvSU goods' => 'Sold by the BaRG Unit itself.',
+        'Pay when you pick up' => 'No online payment is needed.',
+        'Pick up on campus' => 'Monday to Thursday, Indang.',
+        'Reserve a place online' => 'Follow every step in your account.',
     ];
 @endphp
 
@@ -22,11 +22,11 @@
     @include('shared.home.hero')
 
     <main>
-        <ul class="container reasons" aria-label="Why shop with BaRG">
-            @foreach ($reasons as [$icon, $title, $text])
-                <li><i class="fa-regular {{ $icon }}" aria-hidden="true"></i><span><strong>{{ $title }}</strong>{{ $text }}</span></li>
+        <dl class="container reasons" aria-label="Why shop with BaRG">
+            @foreach ($reasons as $title => $text)
+                <div><dt>{{ $title }}</dt><dd>{{ $text }}</dd></div>
             @endforeach
-        </ul>
+        </dl>
 
         @if (session()->hasAny(['success', 'error', 'warning', 'info', 'status']))
             <div class="container pt-4"><x-flash /></div>
@@ -43,8 +43,8 @@
         @endif
 
         <section class="container home-section">
-            <x-section-heading title="Shop by Categories" text="Find what you need by category." :link="route('shop.index')" link-text="Browse the Shop" />
-            <div class="category-grid" data-reveal>
+            <x-section-heading title="Shop by Category" :link="route('shop.index')" link-text="Browse the Shop" />
+            <div class="category-grid">
                 @foreach ($categories as $category)
                     @php($image = $category->image ? $category->imageUrl() : ($category->products->first()?->image ? $category->products->first()->photoUrl() : null))
                     <a href="{{ route('shop.index', ['categories' => $category->id]) }}" class="category-card">
@@ -52,7 +52,6 @@
                             <img src="{{ $image }}" alt="" width="640" height="480" loading="lazy" decoding="async">
                         @endif
                         <strong>{{ $category->name }}</strong>
-                        <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
                     </a>
                 @endforeach
             </div>
@@ -86,14 +85,12 @@
         @endif
 
         @if ($facilities->isNotEmpty())
-            <section class="home-facilities" id="facilities">
-                <div class="container home-section">
-                    <x-section-heading title="Campus Facilities" text="Places to stay, meet and celebrate on campus." :link="route('user.facilities.index')" link-text="View All Facilities" />
-                    <div class="item-grid item-grid--slider facility-grid" data-reveal>
-                        @foreach ($facilities as $facility)
-                            <x-facility-card :facility="$facility" compact />
-                        @endforeach
-                    </div>
+            <section class="container home-section" id="facilities">
+                <x-section-heading title="Campus Facilities" text="Places to stay, meet and celebrate on campus." :link="route('user.facilities.index')" link-text="View All Facilities" />
+                <div class="item-grid item-grid--slider facility-grid">
+                    @foreach ($facilities as $facility)
+                        <x-facility-card :facility="$facility" compact />
+                    @endforeach
                 </div>
             </section>
         @endif
@@ -112,7 +109,7 @@
         @if ($testimonials->isNotEmpty())
             <section class="container home-section">
                 <x-section-heading title="What Customers Say" text="Reviews from customers who bought the product or used the facility." />
-                <div class="testimonials" data-reveal>
+                <div class="testimonials">
                     @foreach ($testimonials as $review)
                         <figure class="testimonial">
                             <x-rating :value="$review->rating" />
@@ -124,13 +121,29 @@
             </section>
         @endif
 
+        @if ($slides->isNotEmpty())
+            <section class="container home-section">
+                <x-section-heading title="More from the BaRG Unit" />
+                <div class="notices">
+                    @foreach ($slides as $slide)
+                        <article class="notice">
+                            <img src="{{ asset('uploads/slides/' . $slide->image) }}" alt="" width="640" height="400" loading="lazy" decoding="async">
+                            <h3><a href="{{ $slide->link }}">{{ $slide->title }}</a></h3>
+                            <p>{{ $slide->subtitle }}</p>
+                            <span class="notice__link" aria-hidden="true">{{ $slide->tagline }}</span>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
         <section class="container home-section home-about">
-            <div class="home-about__images" data-reveal>
+            <div class="home-about__images">
                 <img src="{{ asset('images/OVPEBA.jpg') }}" alt="" width="1428" height="818" loading="lazy" decoding="async">
                 <img src="{{ asset('images/ovp.jpg') }}" alt="" width="2048" height="1210" loading="lazy" decoding="async">
             </div>
-            <div data-reveal>
-                <h2>We Help You Make Your Life Easier</h2>
+            <div>
+                <h2>The unit behind the counter</h2>
                 <p>The Business and Resource Generation (BaRG) Unit has been a cornerstone of our campus community for years,
                     offering a wide range of resources, items, and rentals. From uniforms and books to souvenirs and essential
                     supplies, BaRG Unit is your go-to marketplace for all campus needs.</p>
@@ -147,4 +160,8 @@
 
 @push('styles')
     @vite('resources/css/pages/shared/home.css')
+@endpush
+
+@push('scripts')
+    @vite('resources/js/pages/shared/home.js')
 @endpush

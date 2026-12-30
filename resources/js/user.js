@@ -12,6 +12,9 @@ import { initSiteHeader } from '@/modules/site-header';
 import { initSiteSearch } from '@/modules/site-search';
 import { initWishlist } from '@/modules/wishlist';
 
+// Lets the views link to these pictures with Vite::asset().
+import.meta.glob('../images/**');
+
 initSiteHeader();
 initSiteSearch();
 initCart();

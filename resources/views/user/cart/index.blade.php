@@ -107,7 +107,7 @@
                     </div>
                 </div>
 
-                <aside class="wg-box">
+                <aside class="wg-box action-panel">
                     <h2>Cart Total</h2>
                     <div id="cartTotals" aria-live="polite">@include('user.cart.partials.totals')</div>
 
@@ -139,7 +139,7 @@
                 </aside>
             </div>
         @else
-            <x-empty-state class="wg-box" icon="fas fa-shopping-bag" title="Your cart is empty" text="No item found in your cart">
+            <x-empty-state class="wg-box" icon="fas fa-shopping-bag" title="Your cart is empty" text="Goods you add from the shop are kept here until you check out.">
                 <a href="{{ route('shop.index') }}" class="btn btn-primary">Shop Now</a>
             </x-empty-state>
         @endif

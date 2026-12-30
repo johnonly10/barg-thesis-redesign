@@ -1,14 +1,15 @@
-.facility { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 28px; }
+.facility { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: clamp(28px, 4vw, 64px); }
 .facility__media { display: grid; gap: 20px; min-width: 0; }
+.facility .gallery__open img { aspect-ratio: 3 / 2; }
 .facility__media .wg-box + .wg-box { margin-top: 0; }
 .facility__form { scroll-margin-top: calc(var(--header-space) + 16px); }
-.facility__form h2 { font-size: clamp(21px, 2.6vw, 27px); overflow-wrap: anywhere; }
+.facility__form h2 { font-size: clamp(27px, 2.8vw, 36px); overflow-wrap: anywhere; }
 
 .facility__fee { padding: 10px 0; border-top: 1px solid var(--color-border); }
 .facility__fee summary { display: flex; justify-content: space-between; gap: 12px; color: var(--color-heading); font-weight: 500; cursor: pointer; }
 .facility__fee summary::after { content: "\f078"; order: 3; color: var(--color-muted); font: 900 12px/2 "Font Awesome 6 Pro"; }
 .facility__fee summary strong { margin-left: auto; }
-.facility__fee p { padding-top: 6px; font-size: 14px; }
+.facility__fee p { padding-top: 6px; font-size: 15px; }
 
 .facility .nav-tabs .nav-link { color: var(--color-text); font-weight: 500; }
 .facility .nav-tabs .nav-link.active { color: var(--color-primary); }
@@ -16,7 +17,7 @@
 .facility__text strong { color: var(--color-heading); font-weight: 600; }
 .facility__text .facility__point { position: relative; padding-left: 20px; }
 .facility__point::before { content: "•"; position: absolute; left: 6px; color: var(--color-primary); }
-.facility__text .facility__hint { margin: 14px 0 0; color: var(--color-muted); font-size: 13px; }
+.facility__text .facility__hint { margin: 14px 0 0; color: var(--color-muted); font-size: 14px; }
 
 @media (max-width: 991px) {
     .facility { grid-template-columns: minmax(0, 1fr); gap: 18px; }

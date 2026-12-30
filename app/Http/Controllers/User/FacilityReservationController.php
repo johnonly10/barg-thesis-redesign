@@ -154,12 +154,12 @@ class FacilityReservationController extends Controller
         $discountProofPath = null;
 
         try {
-            $qualificationPath = $reservations->storeAttachment($request->file('qualification'), 'qualifications', time() . '_' . $user->id);
-            $discountProofPath = $reservations->storeAttachment($request->file('discount_proof'), 'discount_proofs', microtime(true) . '_discount_' . $user->id);
+            $qualificationPath = $reservations->storeAttachment($request->file('qualification'), 'qualifications');
+            $discountProofPath = $reservations->storeAttachment($request->file('discount_proof'), 'discount_proofs');
 
             $payment = $reservations->place($user, $data, $qualificationPath, $discountProofPath);
         } catch (\Exception $e) {
-            Storage::disk('public')->delete(array_filter([$qualificationPath, $discountProofPath]));
+            Storage::disk('local')->delete(array_filter([$qualificationPath, $discountProofPath]));
 
             return redirect()->route('user.facilities.index')->with('error', $e->getMessage());
         }

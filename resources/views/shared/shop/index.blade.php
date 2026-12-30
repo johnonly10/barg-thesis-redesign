@@ -36,7 +36,7 @@
             <form action="{{ route('shop.index') }}" method="GET" id="shopFilters" class="offcanvas-lg offcanvas-start shop__filters"
                 tabindex="-1" aria-labelledby="shopFiltersTitle">
                 <input type="hidden" name="page" value="{{ $products->currentPage() }}">
-                <input type="hidden" name="sex" value="{{ request('sex') }}">
+                <input type="hidden" name="sex" value="{{ $sex }}">
 
                 <div class="offcanvas-header">
                     <h2 id="shopFiltersTitle">Filters</h2>

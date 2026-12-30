@@ -1,7 +1,4 @@
-/** Blocks with a dark background. */
-const DARK = '.hero, .page-banner, .home-facilities, .category-card, .promo, .site-footer';
-
-/** Navigation bar of the public site: menu on small screens, look while scrolling, and the "back to top" button. */
+/** Navigation bar of the public site: menu on small screens, line below it while scrolling, and the "back to top" button. */
 export function initSiteHeader() {
     const header = document.querySelector('#siteHeader');
     const menu = document.querySelector('#navMenu');
@@ -31,28 +28,12 @@ export function initSiteHeader() {
         }
     });
 
-    const bar = header.querySelector('.site-header__bar');
-
-    /** Whether the part of the page behind the bar is dark, which decides the colour of the links. */
-    function updateTone() {
-        const { top, height } = bar.getBoundingClientRect();
-        const middle = top + height / 2;
-
-        header.dataset.tone = [...document.querySelectorAll(DARK)].some((block) => {
-            const box = block.getBoundingClientRect();
-
-            return box.top <= middle && box.bottom >= middle;
-        }) ? 'dark' : 'light';
-    }
-
     function onScroll() {
-        updateTone();
-        header.classList.toggle('is-scrolled', window.scrollY > 16);
+        header.classList.toggle('is-scrolled', window.scrollY > 4);
         goTop.hidden = window.scrollY < 400;
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', updateTone);
     goTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     onScroll();
 }

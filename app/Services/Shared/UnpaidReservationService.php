@@ -6,7 +6,6 @@ use App\Models\Payment;
 use App\Notifications\ReservationCanceledNotification;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 
 /**
  * Cancels reservations that are still unpaid two weeks before they start.
@@ -42,25 +41,26 @@ class UnpaidReservationService
         return now()->addDays(self::DAYS_BEFORE_START)->toDateString();
     }
 
-    public function cancel(Payment $reservation): void
+    /**
+     * @return bool false when the reservation was paid or canceled in the meantime
+     */
+    public function cancel(Payment $reservation): bool
     {
-        DB::transaction(function () use ($reservation) {
-            $start = Carbon::parse($this->startDate($reservation));
-            $daysUntilStart = now()->diffInDays($start, false);
+        $start = Carbon::parse($this->startDate($reservation));
+        $daysUntilStart = now()->diffInDays($start, false);
 
-            $this->cancellations->release($reservation);
+        $isCanceled = $this->cancellations->cancel($reservation, [
+            'canceled_at' => now(),
+            'cancellation_reason' => "Reservation automatically canceled: Payment not received. Reservation starts in {$daysUntilStart} days (on {$start->format('M d, Y')}). Payment was required 2 weeks before the start date.",
+            'updated_by' => null,
+        ], onlyFrom: 'pending');
 
-            $reservation->update([
-                'status' => 'canceled',
-                'canceled_at' => now(),
-                'cancellation_reason' => "Reservation automatically canceled: Payment not received. Reservation starts in {$daysUntilStart} days (on {$start->format('M d, Y')}). Payment was required 2 weeks before the start date.",
-                'updated_by' => null,
-            ]);
-            $reservation->transactionReservations->each->update(['status' => 'canceled']);
-        });
+        if ($isCanceled) {
+            // The cancellation stands even when the customer cannot be notified.
+            rescue(fn () => $reservation->user->notify(new ReservationCanceledNotification($reservation, true)));
+        }
 
-        // The cancellation stands even when the customer cannot be notified.
-        rescue(fn () => $reservation->user->notify(new ReservationCanceledNotification($reservation, true)));
+        return $isCanceled;
     }
 
     private function startDate(Payment $reservation): ?string

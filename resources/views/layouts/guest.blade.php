@@ -4,8 +4,6 @@
 @section('fonts')
     {{-- Soft change between pages. Inline, because the browser decides before the stylesheets have arrived. --}}
     <style>@@media (prefers-reduced-motion: no-preference) { @@view-transition { navigation: auto; } }</style>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="{{ asset('font-awesome-6-pro-main/css/all.min.css') }}">
 @endsection
 

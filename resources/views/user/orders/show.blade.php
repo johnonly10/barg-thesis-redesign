@@ -56,12 +56,12 @@
 
     @if ($order->status === 'canceled' && $transaction->status === 'unpaid' && is_null($order->updated_by))
         @php
-            $hoursPassed = $order->created_at->diffInHours(now());
+            $hoursPassed = Carbon\Carbon::parse($order->canceled_date)->diffInHours(now());
             $canRebook = $hoursPassed <= 24;
         @endphp
         <div class="wg-box">
             <h2><i class="fas fa-redo-alt" aria-hidden="true"></i> Re-book This Order</h2>
-            <p>Your order was automatically canceled because payment was not completed within 24 hours.</p>
+            <p>Your order was automatically canceled because it was not claimed and paid in time.</p>
 
             @if ($canRebook)
                 <p>You have <strong>{{ max(0, (int) floor(24 - $hoursPassed)) }} hour(s)</strong> remaining to re-book this order.</p>
@@ -71,7 +71,7 @@
                 </form>
             @else
                 <div class="alert alert-danger mb-0">
-                    <div><strong>Re-booking No Longer Available.</strong> This order was placed more than 24 hours ago and can
+                    <div><strong>Re-booking No Longer Available.</strong> This order was canceled more than 24 hours ago and can
                         no longer be re-booked.</div>
                 </div>
             @endif

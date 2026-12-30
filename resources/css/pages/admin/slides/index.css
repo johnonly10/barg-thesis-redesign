@@ -17,9 +17,8 @@
 .slider-image {
     width: 100%;
     max-width: 140px;
-    border-radius: 10px;
+    border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
 }
 
 .slider-image img {
@@ -33,7 +32,7 @@
 .status-badge {
     display: inline-block;
     padding: 4px 10px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     color: #fff;
     border-radius: 4px;
@@ -42,11 +41,11 @@
 }
 
 .status-active {
-    background: linear-gradient(135deg, #22c55e, #16a34a);
+    background: var(--color-success);
 }
 
 .status-inactive {
-    background: linear-gradient(135deg, #6c757d, #5a6268);
+    background: var(--color-neutral);
 }
 
 .status-cell {

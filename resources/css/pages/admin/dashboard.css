@@ -5,7 +5,26 @@
     gap: 10px;
 }
 
-.main-content .chart-controls select { width: auto; }
+.main-content .chart-controls select { width: auto; padding-right: 38px; }
+
+/* Even rows: the total takes two places beside the four other amounts, the counts stand four by four. */
+.dashboard-grid .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dashboard-grid .stat-card:first-child { grid-column: span 2; }
+.dashboard-grid .stat-card:first-child .stat-card__value { font: 500 34px/1.2 var(--font-title); }
+
+@media (min-width: 900px) {
+    .dashboard-grid + .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 575px) {
+    .dashboard-grid .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Same colours as the bars of the chart below. */
+.chart-totals .t1 { background: #6b7c72; }
+.chart-totals .t2 { background: #2f6fb3; }
+.chart-totals .t3 { background: #2f9e64; }
+.chart-totals .t4 { background: #b3362c; }
 
 .chart-totals {
     display: grid;

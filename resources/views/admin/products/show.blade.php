@@ -22,11 +22,11 @@
     @endif
 
     <div class="stat-grid stat-grid--compact">
-        <x-stat-card label="In stock" :value="number_format($stock)" icon="icon-package" :tone="$tone" :note="$status . ', reorder at ' . number_format($product->reorder_quantity)" />
-        <x-stat-card label="Held by open orders" :value="number_format($reserved)" icon="icon-clock" tone="neutral" note="Already taken out of the stock" />
-        <x-stat-card label="Sold" :value="number_format($sold)" icon="icon-shopping-bag" tone="success" :note="$lastSold ? 'Last on ' . ReportFormat::value($lastSold, 'date') : 'No paid sale yet'" />
-        <x-stat-card label="Sales" :value="ReportFormat::value($revenue, 'money')" icon="icon-dollar-sign" tone="success" note="Paid orders, before order discounts" />
-        <x-stat-card label="Stock value" :value="ReportFormat::value($value, 'money')" icon="icon-layers" tone="info" note="At the selling price" />
+        <x-stat-card label="In stock" :value="number_format($stock)" :tone="$tone" :note="$status . ', reorder at ' . number_format($product->reorder_quantity)" />
+        <x-stat-card label="Held by open orders" :value="number_format($reserved)" tone="neutral" note="Already taken out of the stock" />
+        <x-stat-card label="Sold" :value="number_format($sold)" tone="success" :note="$lastSold ? 'Last on ' . ReportFormat::value($lastSold, 'date') : 'No paid sale yet'" />
+        <x-stat-card label="Sales" :value="ReportFormat::value($revenue, 'money')" tone="success" note="Paid orders, before order discounts" />
+        <x-stat-card label="Stock value" :value="ReportFormat::value($value, 'money')" tone="info" note="At the selling price" />
     </div>
 
     <div class="details-layout">

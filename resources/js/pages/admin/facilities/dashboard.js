@@ -1,7 +1,7 @@
 import { page } from '@/utils/page-data';
 
-const BAR_COLOR = '#2275fc';
-const PIE_COLORS = ['#2275fc', '#22a06b', '#e0a106'];
+const BAR_COLOR = '#1f8a55';
+const PIE_COLORS = ['#2f6fb3', '#1f8a55', '#d09a12'];
 const TOOLS = { download: true, selection: false, zoom: false, zoomin: false, zoomout: false, pan: false, reset: false };
 
 const exportAs = (filename) => ({ csv: { filename }, svg: { filename }, png: { filename } });
@@ -13,7 +13,7 @@ const barOptions = ({ series, labels }, filename) => ({
     plotOptions: { bar: { borderRadius: 4, horizontal: true } },
     dataLabels: { enabled: true },
     xaxis: { categories: labels, title: { text: 'Number of Reservations' } },
-    grid: { borderColor: '#e2e8f0', xaxis: { lines: { show: true } }, yaxis: { lines: { show: false } } },
+    grid: { borderColor: '#dde7e1', xaxis: { lines: { show: true } }, yaxis: { lines: { show: false } } },
     tooltip: { y: { formatter: (value) => `${value} reservations` } },
 });
 

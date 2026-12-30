@@ -251,9 +251,9 @@ export class PriceComputation {
             });
         }
         
-        const addonModalSaveBtn = document.querySelector('#sharedAddonsModal .btn-primary[data-bs-dismiss="modal"], #wholeAddonsModal .btn-primary[data-bs-dismiss="modal"], #addonsModal-shared .btn-primary[data-bs-dismiss="modal"], #addonsModal-whole .btn-primary[data-bs-dismiss="modal"]');
-        if (addonModalSaveBtn) {
-            addonModalSaveBtn.addEventListener('click', () => {
+        const addonModalSaveBtns = document.querySelectorAll('#sharedAddonsModal .btn-primary[data-bs-dismiss="modal"], #wholeAddonsModal .btn-primary[data-bs-dismiss="modal"], #addonsModal-shared .btn-primary[data-bs-dismiss="modal"], #addonsModal-whole .btn-primary[data-bs-dismiss="modal"]');
+        addonModalSaveBtns.forEach((button) => {
+            button.addEventListener('click', () => {
                 const selectedBookingType = document.querySelector('input[name="booking_type"]:checked');
                 if (selectedBookingType && selectedBookingType.value === 'shared') {
                     setTimeout(() => this.updateTotalPrice(), 100);
@@ -261,7 +261,7 @@ export class PriceComputation {
                     setTimeout(() => this.updateWholeTotalPrice(), 100);
                 }
             });
-        }
+        });
     }
 
     makeGlobalFunctions() {

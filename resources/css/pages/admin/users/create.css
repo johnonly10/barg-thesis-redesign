@@ -1,27 +1,17 @@
 /* Enhanced styling for user type selection */
 #user-type-selection {
-    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
-    border: 2px dashed #e1e5f2;
-    border-radius: 12px;
+    background: var(--color-surface-alt);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius);
     transition: all 0.3s ease;
 }
 
 #user-type-selection:hover {
-    border-color: #6366f1;
-    background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
 }
 
 /* Form styling improvements */
-
-.password-display-wrapper {
-    position: relative;
-}
-
-.password-display-wrapper small {
-    display: block;
-    margin-top: 5px;
-    font-style: italic;
-}
 
 /* Animation for form transitions */
 .form-add-user,

@@ -10,8 +10,8 @@ use App\Models\PaymentPriceDiscount;
 use App\Models\Price;
 use App\Models\QualificationApproval;
 use App\Models\TransactionReservation;
+use App\Services\Shared\AvailabilityService;
 use Carbon\Carbon;
-use Carbon\CarbonPeriod;
 use Illuminate\Support\Collection;
 
 /**
@@ -19,25 +19,26 @@ use Illuminate\Support\Collection;
  */
 abstract class Booking
 {
-    public function __construct(protected AddonReservationService $addons) {}
+    public function __construct(protected AddonReservationService $addons, protected AvailabilityService $availabilities) {}
 
     abstract public function book(ReservationDetails $details): Payment;
 
     /**
-     * One availability record per day of the stay.
+     * Take places for every day of the stay: one availability record per day.
      *
-     * @param  callable(string): Availability  $create
      * @return Collection<int, Availability>
+     *
+     * @throws \Exception when there are not enough places left on one of the days
      */
-    protected function availabilityPerDay($dateFrom, $dateTo, callable $create): Collection
+    protected function takePerDay(ReservationDetails $details, FacilityAttribute $attribute, $dateFrom, $dateTo, int $places): Collection
     {
-        if (! $dateFrom || ! $dateTo) {
-            throw new \Exception('Please choose the dates of your reservation.');
-        }
+        return $this->reserveDays($details, $attribute, $dateFrom, $dateTo, function (string $day, int $remaining) use ($places) {
+            if ($remaining < $places) {
+                throw new \Exception('There are not enough places left on ' . Carbon::parse($day)->format('M j, Y') . '.');
+            }
 
-        return collect(CarbonPeriod::create($dateFrom, $dateTo))
-            ->map(fn ($day) => $create($day->toDateString()))
-            ->values();
+            return ['remaining_capacity' => $remaining - $places];
+        });
     }
 
     /**
@@ -47,34 +48,30 @@ abstract class Booking
      */
     protected function blockPerDay(ReservationDetails $details, FacilityAttribute $attribute, $dateFrom, $dateTo): Collection
     {
-        $capacity = (int) ($attribute->capacity ?: $attribute->whole_capacity);
-
-        return $this->availabilityPerDay($dateFrom, $dateTo, function (string $day) use ($details, $attribute, $capacity) {
-            if ($this->remainingOn($details, $attribute, $day, $capacity) < $capacity) {
+        return $this->reserveDays($details, $attribute, $dateFrom, $dateTo, function (string $day, int $remaining) use ($details, $attribute) {
+            if ($remaining < AvailabilityService::capacityOf($attribute)) {
                 throw new \Exception('This place is already reserved on ' . Carbon::parse($day)->format('M j, Y') . '. Please choose another date.');
             }
 
-            return Availability::create([
-                'facility_id' => $details->facility->id,
-                'facility_attribute_id' => $attribute->id,
-                'remaining_capacity' => 0,
-                'date_from' => $day,
-                'date_to' => $day,
-                'time_start' => $details->get('time_start'),
-                'time_end' => $details->get('time_end'),
-            ]);
+            return ['remaining_capacity' => 0, 'time_start' => $details->get('time_start'), 'time_end' => $details->get('time_end')];
         });
     }
 
-    /** Places left on a day: the latest record of that day counts, and without one nothing is taken yet. */
-    protected function remainingOn(ReservationDetails $details, FacilityAttribute $attribute, string $day, int $capacity): int
+    /** @param  callable(string, int): array  $values  checks the places left on a day and returns the values to save */
+    private function reserveDays(ReservationDetails $details, FacilityAttribute $attribute, $dateFrom, $dateTo, callable $values): Collection
     {
-        return Availability::where('facility_id', $details->facility->id)
-            ->where('facility_attribute_id', $attribute->id)
-            ->whereDate('date_from', '<=', $day)
-            ->whereDate('date_to', '>=', $day)
-            ->latest('id')
-            ->value('remaining_capacity') ?? $capacity;
+        if (! $dateFrom || ! $dateTo) {
+            throw new \Exception('Please choose the dates of your reservation.');
+        }
+
+        $remaining = $this->availabilities->remainingPerDay($attribute, Carbon::parse($dateFrom)->toDateString(), Carbon::parse($dateTo)->toDateString());
+
+        return collect($remaining)->map(fn (int $places, string $day) => Availability::create([
+            'facility_id' => $details->facility->id,
+            'facility_attribute_id' => $attribute->id,
+            'date_from' => $day,
+            'date_to' => $day,
+        ] + $values($day, $places)))->values();
     }
 
     protected function createPayment(ReservationDetails $details, Availability $availability, int $quantity): Payment
@@ -134,17 +131,13 @@ abstract class Booking
     }
 
     /**
-     * One transaction for every price selected on the day, or the default price when nothing was selected.
+     * The prices selected in the form with their quantities, or the default price when nothing was selected.
+     * Every quantity takes that many places.
      *
-     * @return TransactionReservation[]
+     * @return array<int, array{int|string, int}>
      */
-    protected function createSelectedPriceTransactions(
-        ReservationDetails $details,
-        Payment $payment,
-        Availability $availability,
-        FacilityAttribute $attribute,
-        Price $defaultPrice,
-    ): array {
+    protected function selectedPrices(ReservationDetails $details, Price $defaultPrice): array
+    {
         $lines = [];
 
         foreach ($details->get('internal_quantity', []) as $priceId => $quantity) {
@@ -157,9 +150,25 @@ abstract class Booking
             $lines[] = [$details->get('price_id'), 1];
         }
 
+        return $lines ?: [[$defaultPrice->id, 1]];
+    }
+
+    /**
+     * One transaction for every selected price.
+     *
+     * @param  array<int, array{int|string, int}>  $prices
+     * @return TransactionReservation[]
+     */
+    protected function createSelectedPriceTransactions(
+        ReservationDetails $details,
+        Payment $payment,
+        Availability $availability,
+        FacilityAttribute $attribute,
+        array $prices,
+    ): array {
         return array_map(
             fn ($line) => $this->createTransaction($details, $payment, $availability, $attribute->id, $line[0], $line[1]),
-            $lines ?: [[$defaultPrice->id, 1]]
+            $prices
         );
     }
 

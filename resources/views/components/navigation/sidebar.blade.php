@@ -5,9 +5,10 @@
 @endphp
 
 <aside class="sidebar" id="sidebar" aria-label="Main menu">
-    <a class="sidebar__brand" href="{{ route('admin.index') }}">
-        <img src="{{ asset('images/logo/BaRG-logo.png') }}" alt="">
-        <span>BaRG <small>{{ $role === 'DIR' ? 'Director' : 'Administration' }}</small></span>
+    <a class="brand sidebar__brand" href="{{ route('admin.index') }}">
+        <img src="{{ asset('images/logo/cvsu-logo.png') }}" alt="" width="38" height="38">
+        <img src="{{ asset('images/logo/BaRG-logo.png') }}" alt="" width="38" height="38">
+        <span>CvSU BaRG <small>{{ $role === 'DIR' ? 'Director' : 'Administration' }}</small></span>
     </a>
 
     <nav class="sidebar__nav">

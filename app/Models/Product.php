@@ -7,6 +7,7 @@ use App\Services\Shared\PhotoCopyService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Vite;
 
 class Product extends Model
 {
@@ -61,6 +62,16 @@ class Product extends Model
     public function photoUrl(): string
     {
         return PhotoCopyService::url(PhotoCopyService::PRODUCTS, $this->image);
+    }
+
+    /** Photo without its background from resources/images/cutouts, for the few products that have one. */
+    public function cutoutUrl(): ?string
+    {
+        $names = [$this->image, ...explode(',', implode(',', (array) $this->images))];
+        $files = array_map(fn ($name) => 'resources/images/cutouts/' . pathinfo((string) $name, PATHINFO_FILENAME) . '.webp', $names);
+        $file = collect($files)->first(fn ($file) => is_file(base_path($file)));
+
+        return $file ? Vite::asset($file) : null;
     }
 
     public function category()

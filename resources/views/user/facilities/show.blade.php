@@ -17,7 +17,7 @@
         };
     @endphp
 
-    <x-header :title="last($breadcrumbs)['label']" :breadcrumbs="$breadcrumbs" />
+    <x-header :title="last($breadcrumbs)['label']" :breadcrumbs="$breadcrumbs" compact />
 
     <main class="container page-section facility">
         <div class="facility__media">
@@ -111,7 +111,7 @@
             <x-reviews :reviews="$reviews" :action="route('reviews.facility', $facility)" verified="Verified guest" />
         </div>
 
-        <div class="wg-box facility__form" id="reserve">
+        <div class="wg-box action-panel facility__form" id="reserve">
             <x-steps :steps="['Dates and rate', 'Documents', 'Sent']" :current="1" label="Reservation progress" />
             <x-flash />
             @if ($errors->hasAny(['price_id', 'client_type', 'whole_client_type', 'date_from', 'date_to', 'whole_date_from', 'whole_date_to', 'booking_type', 'facility_type', 'total_price']))

@@ -19,12 +19,12 @@
     </x-admin.page-header>
 
     <div class="stat-grid">
-        <x-stat-card label="Total Reservations" :value="$dashboardData['total_reservations']" icon="fas fa-calendar-check" />
-        <x-stat-card label="Total Revenue" :value="'₱' . number_format($dashboardData['total_revenue'], 2)" icon="fas fa-peso-sign" tone="success" />
-        <x-stat-card label="Completed" :value="$dashboardData['completed_reservations']" icon="fas fa-check-circle" tone="success" />
-        <x-stat-card label="Pending" :value="$dashboardData['pending_reservations']" icon="fas fa-clock" tone="warning" />
-        <x-stat-card label="Canceled" :value="$dashboardData['canceled_reservations']" icon="fas fa-times-circle" tone="danger" />
-        <x-stat-card label="Active Facilities" :value="$dashboardData['active_facilities']" icon="fas fa-home" tone="info" />
+        <x-stat-card label="Total Reservations" :value="$dashboardData['total_reservations']" />
+        <x-stat-card label="Total Revenue" :value="'₱' . number_format($dashboardData['total_revenue'], 2)" tone="success" />
+        <x-stat-card label="Completed" :value="$dashboardData['completed_reservations']" tone="success" />
+        <x-stat-card label="Pending" :value="$dashboardData['pending_reservations']" tone="warning" />
+        <x-stat-card label="Canceled" :value="$dashboardData['canceled_reservations']" tone="danger" />
+        <x-stat-card label="Active Facilities" :value="$dashboardData['active_facilities']" tone="info" />
     </div>
 
     <h2 class="mb-3">Reservation Analytics</h2>

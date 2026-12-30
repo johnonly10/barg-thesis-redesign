@@ -9,11 +9,9 @@
     display: inline-flex;
     align-items: center;
     padding: 8px 16px;
-    border-radius: 50px;
-    font-size: 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
 }
 
 .disabled {
@@ -36,7 +34,7 @@
 .addon-status-select,
 .qualification-status-select {
     padding: 8px 12px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-border);
     border-radius: 4px;
     font-size: 14px;
 }

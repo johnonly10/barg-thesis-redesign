@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
             curve: 'smooth',
             width: 2
         },
-        colors: ['#0d6efd', '#ffc107', '#198754', '#dc3545'],
+        colors: ['#6b7c72', '#2f6fb3', '#2f9e64', '#b3362c'],
         series: [{
                 name: 'Total Sales',
                 data: page.chartDataTotalSales
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function() {
             style: {
                 fontSize: '18px',
                 fontWeight: 700,
-                color: '#2c5282'
+                color: '#1c2b23'
             },
             margin: 20
         },

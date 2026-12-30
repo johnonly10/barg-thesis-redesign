@@ -1,7 +1,9 @@
 import { page } from '@/utils/page-data';
 
-const COLORS = ['#257de0', '#f47230'];
-const GRID = '#e2e8f0';
+/** CvSU green and gold, then the colours of a status; checked for colour blindness in this order. */
+export const COLORS = ['#1f8a55', '#d09a12'];
+export const STATUS_COLORS = { pending: '#d09a12', reserved: '#2f6fb3', completed: '#2f9e64', canceled: '#b3362c', all: '#6b7c72' };
+export const GRID = '#dde7e1';
 
 export const formats = {
     number: (value) => Number(value || 0).toLocaleString('en-PH'),
@@ -42,9 +44,9 @@ const builders = {
         colors: COLORS,
         plotOptions: { bar: { horizontal: true, barHeight: '58%', borderRadius: 3, borderRadiusApplication: 'end', dataLabels: { position: 'top' } } },
         grid: { borderColor: GRID, padding: { right: 44 }, xaxis: { lines: { show: true } }, yaxis: { lines: { show: false } } },
-        dataLabels: { enabled: true, textAnchor: 'start', offsetX: 6, formatter: short[format], style: { colors: ['#475569'], fontWeight: 600 }, background: { enabled: false } },
+        dataLabels: { enabled: true, textAnchor: 'start', offsetX: 6, formatter: short[format], style: { colors: ['#43534a'], fontWeight: 600 }, background: { enabled: false } },
         // Room for the value behind the longest bar
-        xaxis: { categories: labels, max: (largest) => largest * 1.15, labels: { formatter: short[format] }, tickAmount: 4 },
+        xaxis: { categories: labels, max: (largest) => largest * 1.25, labels: { formatter: short[format] }, tickAmount: 4 },
         yaxis: { labels: { maxWidth: 170 } },
         tooltip: { y: { formatter: formats[format] } },
     }),

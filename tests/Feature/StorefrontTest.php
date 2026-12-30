@@ -56,6 +56,17 @@ class StorefrontTest extends TestCase
             ->assertDontSee('Old Hall');
     }
 
+    public function test_the_homepage_forms_lead_to_the_facility_and_shop_lists(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('action="' . route('user.facilities.index') . '"', false)
+            ->assertSee('data-url="' . route('user.facilities.details', 'rolle-hall') . '"', false)
+            ->assertSee('action="' . route('shop.index') . '"', false);
+
+        $this->get(route('user.facilities.index', ['search' => 'Rolle Hall', 'type' => '', 'guests' => '', 'date' => '']))
+            ->assertOk()->assertSee('1 facility');
+    }
+
     public function test_the_shop_finds_products_by_name_and_text(): void
     {
         $this->get('/shop?search=umbr')->assertOk()->assertSee('A nice Umbrella')->assertDontSee('A nice Keychain');

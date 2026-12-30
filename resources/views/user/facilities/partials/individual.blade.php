@@ -8,7 +8,10 @@
     [$quantityPrices, $prices] = $facility->prices->partition(fn ($price) => $price->is_there_a_quantity);
     $isDated = fn ($price) => $price->is_based_on_days && ($price->date_from || $price->date_to);
     $datedPrice = $quantityPrices->first($isDated) ?? $prices->first($isDated);
-    $remaining = fn ($room) => $room->availabilities->sortByDesc('id')->first()?->remaining_capacity ?? $room->capacity;
+    // A person stays for the whole period, so the fullest day of it counts.
+    $periodStart = max(today()->toDateString(), $datedPrice?->date_from?->toDateString() ?? '');
+    $periodEnd = $datedPrice?->date_to?->toDateString() ?? '9999-12-31';
+    $remaining = fn ($room) => $room->availabilities->where('date_to', '>=', $periodStart)->where('date_from', '<=', $periodEnd)->min('remaining_capacity') ?? $room->capacity;
     $assignedRoom = $isBasedOnDays ? $rooms->first(fn ($room) => $remaining($room) > 0) : null;
 @endphp
 

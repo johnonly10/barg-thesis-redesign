@@ -1,5 +1,5 @@
 import { notify } from '@/components/notify';
-import { initCharts } from '@/modules/charts';
+import { GRID, STATUS_COLORS, initCharts } from '@/modules/charts';
 import { initRangeFilter } from '@/modules/range-filter';
 
 initCharts();
@@ -28,11 +28,11 @@ function drawChart({ series, categories }) {
     chart = new ApexCharts(element('dashboard-chart'), {
         series,
         chart: { type: 'bar', height: 325, toolbar: { show: false }, fontFamily: 'inherit' },
-        colors: ['#2275fc', '#22a06b', '#7c5cdb', '#d9485f'],
+        colors: ['all', 'reserved', 'completed', 'canceled'].map((status) => STATUS_COLORS[status]),
         plotOptions: { bar: { columnWidth: '60%', borderRadius: 3 } },
         dataLabels: { enabled: false },
         legend: { position: 'bottom' },
-        grid: { borderColor: '#e2e8f0' },
+        grid: { borderColor: GRID },
         xaxis: { categories },
         yaxis: { labels: { formatter: (value) => `₱${Number(value).toLocaleString('en-PH', { notation: 'compact' })}` } },
         tooltip: { y: { formatter: peso } },

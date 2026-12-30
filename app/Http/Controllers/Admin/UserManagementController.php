@@ -48,16 +48,18 @@ class UserManagementController extends Controller
     public function store(StoreUserRequest $request)
     {
         try {
-            $this->users->create($request->validated(), $request->isAdminForm(), $request->password);
+            $user = $this->users->create($request->validated(), $request->isAdminForm());
         } catch (\Exception $e) {
             Log::error('User creation failed: ' . $e->getMessage());
 
             return back()->withInput()->withErrors(['error' => 'Failed to create user. Please try again.']);
         }
 
-        return redirect()->route('admin.users')->with('status', $request->isAdminForm()
-            ? 'Admin has been added successfully!'
-            : 'User has been added successfully!');
+        $message = $request->isAdminForm() ? 'Admin has been added successfully!' : 'User has been added successfully!';
+
+        return redirect()->route('admin.users')->with('status', $message . ($this->users->sendPasswordLink($user)
+            ? " A link to set the password was sent to {$user->email}."
+            : ' The e-mail with the password link could not be sent. Ask them to use "Forgot password" on the login page.'));
     }
 
     public function edit($id)

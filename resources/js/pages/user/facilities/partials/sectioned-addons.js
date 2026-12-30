@@ -765,9 +765,7 @@ function initializeAddonsScript(section) {
     accordions.forEach(accordion => {
         if (accordion.id.includes(`-${section}`)) {
             accordion.addEventListener('shown.bs.collapse', function() {
-                const addonId = this.id.replace(`perUnitCollapse`, '').replace(`perNightCollapse`,
-                    '').replace(`perItemCollapse`, '').replace(`flatRateCollapse`, '').replace(
-                    `-${section}`, '');
+                const addonId = this.id.match(/\d+/)[0];
                 const calendar = window.addonCalendars[`${addonId}-${section}`];
                 if (calendar) setTimeout(() => {
                     calendar.updateSize();

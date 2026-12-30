@@ -26,10 +26,10 @@
     @endif
 
     <div class="stat-grid stat-grid--compact">
-        <x-stat-card label="Reservations" :value="number_format($total)" icon="icon-calendar" :note="number_format($pending) . ' pending'" />
-        <x-stat-card label="In use this month" :value="ReportFormat::value($utilization['rate'] ?? 0, 'percent')" icon="icon-pie-chart" tone="info" :note="($utilization['days'] ?? 0) . ' ' . Str::plural('day', $utilization['days'] ?? 0)" />
-        <x-stat-card label="Revenue" :value="ReportFormat::value($revenue, 'money')" icon="icon-dollar-sign" tone="success" note="Completed reservations" />
-        <x-stat-card label="Cancelled" :value="ReportFormat::value($cancellation, 'percent')" icon="icon-slash" tone="danger" note="Of all reservations" />
+        <x-stat-card label="Reservations" :value="number_format($total)" :note="number_format($pending) . ' pending'" />
+        <x-stat-card label="In use this month" :value="ReportFormat::value($utilization['rate'] ?? 0, 'percent')" tone="info" :note="($utilization['days'] ?? 0) . ' ' . Str::plural('day', $utilization['days'] ?? 0)" />
+        <x-stat-card label="Revenue" :value="ReportFormat::value($revenue, 'money')" tone="success" note="Completed reservations" />
+        <x-stat-card label="Cancelled" :value="ReportFormat::value($cancellation, 'percent')" tone="danger" note="Of all reservations" />
     </div>
 
     <div class="details-layout">

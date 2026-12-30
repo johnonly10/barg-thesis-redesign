@@ -1,9 +1,6 @@
 .addon-form-container {
-    background: white;
-    border-radius: 12px;
-    padding: 32px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
-    border: 1px solid #e2e8f0;
+    padding: 24px 0;
+    border-top: 1px solid var(--color-border);
     margin-bottom: 32px
 }
 
@@ -11,24 +8,24 @@
 .field-textarea {
     width: 100%;
     padding: 12px 16px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
     background: white;
-    color: #334155;
+    color: var(--color-text);
     font-size: 16px;
     transition: all .2s ease;
     box-sizing: border-box
 }
 
 .field-textarea::placeholder {
-    color: #94a3b8
+    color: var(--color-muted)
 }
 
 .field-select:focus,
 .field-textarea:focus {
     outline: none;
-    border-color: #94a3b8;
-    box-shadow: 0 0 0 3px rgba(148, 163, 184, .15)
+    border-color: var(--color-primary);
+    box-shadow: var(--focus-ring)
 }
 
 .field-textarea {
@@ -47,12 +44,12 @@
     width: 18px;
     height: 18px;
     border-radius: 4px;
-    border: 1px solid #cbd5e1;
-    accent-color: #334155
+    border: 1px solid var(--color-border-strong);
+    accent-color: var(--color-primary)
 }
 
 .checkbox-label {
-    color: #475569;
+    color: var(--color-text);
     font-size: 14px;
     font-weight: 500;
     margin: 0
@@ -71,11 +68,11 @@
 }
 
 .update-btn {
-    background: #334155;
+    background: var(--color-primary);
     color: white;
     border: none;
     padding: 12px 32px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
@@ -83,7 +80,7 @@
 }
 
 .update-btn:hover:not(:disabled) {
-    background: #475569
+    background: var(--color-primary-dark)
 }
 
 .update-btn:disabled {

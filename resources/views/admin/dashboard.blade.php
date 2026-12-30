@@ -43,67 +43,68 @@
         </div>
     @endif
 
-    <div class="stat-grid stat-grid--compact">
-        <x-stat-card label="Total revenue" :value="$peso($revenue['total'])" icon="icon-dollar-sign" tone="success" :href="$report('monthly-revenue')"
-            :note="$growth === null ? $range->label() : ($growth >= 0 ? 'Up ' : 'Down ') . number_format(abs($growth), 1) . '% from the period before'" />
-        <x-stat-card label="Revenue this month" :value="$peso($revenue['month'])" icon="icon-trending-up" tone="success" :note="now()->format('F Y')" />
-        <x-stat-card label="Product sales" :value="$peso($revenue['products'])" icon="icon-shopping-bag" :note="number_format($revenue['orders']) . ' paid ' . Str::plural('order', $revenue['orders'])" />
-        <x-stat-card label="Facility rentals" :value="$peso($revenue['rentals'])" icon="icon-home" :note="number_format($revenue['reservations']) . ' completed'" />
-        <x-stat-card label="Inventory value" :value="$peso($stock['value'])" icon="icon-layers" tone="info" :href="route('admin.report-center.show', 'valuation')" note="At the selling price" />
-    </div>
-
-    <div class="stat-grid stat-grid--compact">
-        <x-stat-card label="Products" :value="number_format($counts['products'])" icon="icon-package" tone="neutral" :note="number_format($counts['categories']) . ' categories'" />
-        <x-stat-card label="Low stock items" :value="number_format($stock['low'])" icon="icon-alert-triangle" tone="warning" :href="route('admin.report-center.show', 'low-stock')" />
-        <x-stat-card label="Out of stock items" :value="number_format($stock['out'])" icon="icon-x-circle" tone="danger" :href="route('admin.report-center.show', 'out-of-stock')" />
-        <x-stat-card label="Facilities" :value="number_format($counts['facilities'])" icon="icon-map-pin" tone="neutral" :note="$counts['maintenance'] ? $counts['maintenance'] . ' under maintenance' : 'All open'" />
-    </div>
-
-    <div class="stat-grid stat-grid--compact">
-        <x-stat-card label="Pending reservations" :value="number_format($reservations['pending'])" icon="icon-clock" tone="warning" />
-        <x-stat-card label="Approved reservations" :value="number_format($reservations['reserved'])" icon="icon-calendar" />
-        <x-stat-card label="Completed reservations" :value="number_format($reservations['completed'])" icon="icon-check-circle" tone="success" />
-        <x-stat-card label="Cancelled reservations" :value="number_format($reservations['canceled'])" icon="icon-slash" tone="danger" />
-    </div>
-
     <div class="dashboard-grid">
-        <x-admin.chart-panel title="Revenue" name="revenue" :report="$report(['day' => 'daily', 'week' => 'weekly', 'month' => 'monthly', 'year' => 'annual'][$unit] . '-revenue')"
-            :hint="$range->label()" empty="No paid order or completed reservation in this period." />
+        <div>
+            <div class="stat-grid stat-grid--compact">
+                <x-stat-card label="Total revenue" :value="$peso($revenue['total'])" tone="success" :href="$report('monthly-revenue')"
+                    :note="$growth === null ? $range->label() : ($growth >= 0 ? 'Up ' : 'Down ') . number_format(abs($growth), 1) . '% from the period before'" />
+                <x-stat-card label="Revenue this month" :value="$peso($revenue['month'])" tone="success" :note="now()->format('F Y')" />
+                <x-stat-card label="Product sales" :value="$peso($revenue['products'])" :note="number_format($revenue['orders']) . ' paid ' . Str::plural('order', $revenue['orders'])" />
+                <x-stat-card label="Facility rentals" :value="$peso($revenue['rentals'])" :note="number_format($revenue['reservations']) . ' completed'" />
+                <x-stat-card label="Inventory value" :value="$peso($stock['value'])" tone="info" :href="route('admin.report-center.show', 'valuation')" note="At the selling price" />
+            </div>
+            <x-admin.chart-panel title="Revenue" name="revenue" :report="$report(['day' => 'daily', 'week' => 'weekly', 'month' => 'monthly', 'year' => 'annual'][$unit] . '-revenue')"
+                :hint="$range->label()" empty="No paid order or completed reservation in this period." />
+        </div>
 
-        <section class="wg-box">
-            <div class="panel-heading"><h2>Waiting for you</h2></div>
-            @if ($isAdmin && $pending)
-                <ul class="item-list">
-                    @foreach ($pending as $action)
-                        <li>
-                            <span class="item-list__icon"><i class="{{ $action['icon'] }}" aria-hidden="true"></i></span>
-                            <div class="item-list__body"><a href="{{ $action['url'] }}">{{ number_format($action['count']) }} {{ $action['text'] }}</a></div>
-                        </li>
-                    @endforeach
-                </ul>
-            @elseif ($pending)
-                <ul class="item-list">
-                    @foreach ($pending as $action)
-                        <li>
-                            <span class="item-list__icon"><i class="{{ $action['icon'] }}" aria-hidden="true"></i></span>
-                            <div class="item-list__body"><strong>{{ number_format($action['count']) }} {{ $action['text'] }}</strong></div>
-                        </li>
-                    @endforeach
-                </ul>
-            @else
-                <x-empty-state title="All done" icon="icon-check-circle" text="Nothing is waiting for a decision." />
-            @endif
-        </section>
+        <div>
+            <section class="wg-box action-panel">
+                <div class="panel-heading"><h2>Waiting for you</h2></div>
+                @if ($isAdmin && $pending)
+                    <ul class="item-list">
+                        @foreach ($pending as $action)
+                            <li>
+                                <span class="item-list__icon"><i class="{{ $action['icon'] }}" aria-hidden="true"></i></span>
+                                <div class="item-list__body"><a href="{{ $action['url'] }}">{{ number_format($action['count']) }} {{ $action['text'] }}</a></div>
+                            </li>
+                        @endforeach
+                    </ul>
+                @elseif ($pending)
+                    <ul class="item-list">
+                        @foreach ($pending as $action)
+                            <li>
+                                <span class="item-list__icon"><i class="{{ $action['icon'] }}" aria-hidden="true"></i></span>
+                                <div class="item-list__body"><strong>{{ number_format($action['count']) }} {{ $action['text'] }}</strong></div>
+                            </li>
+                        @endforeach
+                    </ul>
+                @else
+                    <x-empty-state title="All done" icon="icon-check-circle" text="Nothing is waiting for a decision." />
+                @endif
+            </section>
+
+            <x-admin.chart-panel title="Reservation status" name="statuses" hint="Reservations made in this period" :report="$report('reservations')" />
+        </div>
+    </div>
+
+    <div class="stat-grid stat-grid--compact">
+        <x-stat-card label="Products" :value="number_format($counts['products'])" tone="neutral" :note="number_format($counts['categories']) . ' categories'" />
+        <x-stat-card label="Low stock items" :value="number_format($stock['low'])" tone="warning" :href="route('admin.report-center.show', 'low-stock')" />
+        <x-stat-card label="Out of stock items" :value="number_format($stock['out'])" tone="danger" :href="route('admin.report-center.show', 'out-of-stock')" />
+        <x-stat-card label="Facilities" :value="number_format($counts['facilities'])" tone="neutral" :note="$counts['maintenance'] ? $counts['maintenance'] . ' under maintenance' : 'All open'" />
+        <x-stat-card label="Pending reservations" :value="number_format($reservations['pending'])" tone="warning" />
+        <x-stat-card label="Approved reservations" :value="number_format($reservations['reserved'])" />
+        <x-stat-card label="Completed reservations" :value="number_format($reservations['completed'])" tone="success" />
+        <x-stat-card label="Cancelled reservations" :value="number_format($reservations['canceled'])" tone="danger" />
     </div>
 
     <div class="panel-grid">
         <x-admin.chart-panel title="Top selling products" name="sellers" hint="Pieces in paid orders" :report="$report('best-selling')" empty="No paid order was claimed in this period." />
         <x-admin.chart-panel title="Inventory by category" name="inventory" hint="Value at the selling price, today" :report="route('admin.report-center.show', 'valuation')" empty="There is no stock with a price." />
         <x-admin.chart-panel title="Reservations" name="reservations" hint="By the day they were made" :report="$report('reservation-history')" />
-        <x-admin.chart-panel title="Reservation status" name="statuses" hint="Reservations made in this period" :report="$report('reservations')" />
         <x-admin.chart-panel title="Most reserved facilities" name="facilities" hint="Without cancelled reservations" :report="$report('most-reserved')" />
 
-        <section class="wg-box">
+        <section class="wg-box panel-grid__wide">
             <div class="panel-heading">
                 <h2>Stock that needs attention</h2>
                 <a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.report-center.show', 'low-stock') }}">Report</a>
@@ -257,7 +258,7 @@
                 ['name' => 'Reservations', 'data' => $charts['reservations']['kept']],
                 ['name' => 'Cancelled', 'data' => $charts['reservations']['canceled']],
             ]],
-            'statuses' => ['type' => 'states', 'labels' => $charts['statuses']['labels'], 'colors' => ['#f2a600', '#257de0', '#008a17', '#ec4647'], 'series' => [['name' => 'Reservations', 'data' => $charts['statuses']['values']]]],
+            'statuses' => ['type' => 'states', 'labels' => $charts['statuses']['labels'], 'colors' => ['#d09a12', '#2f6fb3', '#2f9e64', '#b3362c'], 'series' => [['name' => 'Reservations', 'data' => $charts['statuses']['values']]]],
             'facilities' => ['type' => 'ranking', 'labels' => $charts['facilities']['labels'], 'series' => [['name' => 'Reservations', 'data' => $charts['facilities']['values']]]],
         ],
     ])

@@ -2,11 +2,9 @@
     display: inline-flex;
     align-items: center;
     padding: 6px 12px;
-    border-radius: 50px;
-    font-size: 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     transition: all 0.2s;
 }
 

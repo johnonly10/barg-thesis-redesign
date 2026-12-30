@@ -2,7 +2,6 @@
 @extends('layouts.app')
 
 @section('fonts')
-    <link rel="stylesheet" href="{{ asset('assets/font/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/icon/style.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 @endsection

@@ -56,7 +56,7 @@
                 @if ($qualificationApproval->qualification)
                     <div>
                         <dt>Document</dt>
-                        <dd><a href="{{ asset('storage/' . $qualificationApproval->qualification) }}" target="_blank">View Document</a></dd>
+                        <dd><a href="{{ $qualificationApproval->qualification_url }}" target="_blank">View Document</a></dd>
                     </div>
                 @endif
             </dl>
@@ -127,7 +127,7 @@
             @if ($payment->discount_proof_path)
                 <div>
                     <dt>Discount Proof</dt>
-                    <dd><a href="{{ asset('storage/' . $payment->discount_proof_path) }}" target="_blank">View Document</a></dd>
+                    <dd><a href="{{ route('documents.payment-proof', $payment) }}" target="_blank">View Document</a></dd>
                 </div>
             @endif
         </dl>

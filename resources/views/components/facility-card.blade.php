@@ -7,9 +7,9 @@
 
 @php
     $type = [
-        'whole_place' => 'Whole Place Reservation',
-        'individual' => 'Individual Reservation',
-        'both' => 'Individual or Whole Place Reservation',
+        'whole_place' => 'Whole place',
+        'individual' => 'Per person or room',
+        'both' => 'Per person, room or whole place',
     ][$facility->facility_type] ?? ucfirst($facility->facility_type);
     $number = fn ($room) => preg_replace('/[^0-9]/', '', $room->room_name);
     $range = fn ($rooms, $prefix) => $prefix . $number($rooms->first())
@@ -27,7 +27,6 @@
     <div class="item-card__media">
         <img class="item-card__image" src="{{ asset('storage/' . $facility->image) }}" alt="" width="640" height="480"
             loading="lazy" decoding="async">
-        <div class="item-card__badges"><span class="badge bg-success">{{ $type }}</span></div>
     </div>
 
     <div class="item-card__body">
@@ -50,7 +49,7 @@
         <dl class="facility-facts">
             @if (!$compact && $facility->prices->isNotEmpty())
                 <div>
-                    <dt><i class="fas fa-tag" aria-hidden="true"></i> Pricing</dt>
+                    <dt>Pricing</dt>
                     <dd>
                         @foreach ($facility->prices->take(2) as $price)
                             <span>{{ $price->name }}: ₱{{ number_format($price->value, 2) }}</span>
@@ -66,13 +65,14 @@
                     </dd>
                 </div>
             @endif
+            <div><dt>Booking</dt><dd>{{ $type }}</dd></div>
             @if ($capacity)
-                <div><dt><i class="fas fa-users" aria-hidden="true"></i> Total Capacity</dt><dd>{{ number_format($capacity) }} People</dd></div>
+                <div><dt>Total Capacity</dt><dd>{{ number_format($capacity) }} People</dd></div>
             @endif
             @if (!$compact && $rooms->isNotEmpty())
-                <div><dt><i class="fas fa-door-open" aria-hidden="true"></i> Room Range</dt><dd>Room {{ $range($rooms, '') }}</dd></div>
+                <div><dt>Room Range</dt><dd>Room {{ $range($rooms, '') }}</dd></div>
                 <div>
-                    <dt><i class="fas fa-bed" aria-hidden="true"></i> Room Capacities</dt>
+                    <dt>Room Capacities</dt>
                     <dd>
                         @foreach ($rooms->filter->capacity->groupBy('capacity') as $persons => $group)
                             <span>{{ $range($group, 'R') }}: {{ $persons }} People</span>
@@ -82,7 +82,7 @@
             @endif
             @if (!$compact && $services->isNotEmpty())
                 <div>
-                    <dt><i class="fas fa-circle-plus" aria-hidden="true"></i> Add-on Services</dt>
+                    <dt>Add-on Services</dt>
                     <dd>@foreach ($services->take(3) as $service)<span>{{ $service->name }}</span>@endforeach</dd>
                 </div>
             @endif

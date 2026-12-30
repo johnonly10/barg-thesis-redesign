@@ -4,7 +4,7 @@
 }
 
 .chart-container {
-    background: #ffffff;
+    background: var(--color-surface);
     border-radius: var(--bs-border-radius);
     padding: 1.5rem;
     border: 1px solid var(--bs-border-color);

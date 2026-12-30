@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
 class SocialAuthController extends Controller
@@ -20,7 +21,7 @@ class SocialAuthController extends Controller
     public function handleGoogleCallback()
     {
         try {
-            $socialiteUser = Socialite::driver('google')->stateless()->user();
+            $socialiteUser = Socialite::driver('google')->user();
 
             $email = $socialiteUser->getEmail();
 
@@ -32,7 +33,7 @@ class SocialAuthController extends Controller
                 ['email' => $email],
                 [
                     'name' => $socialiteUser->getName(),
-                    'password' => Hash::make(uniqid()),
+                    'password' => Hash::make(Str::random(40)),
                 ]
             );
 

@@ -2,15 +2,17 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 4px 10px;
-    border-radius: var(--radius-pill);
-    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
     font-weight: 600;
     line-height: 1.4;
     text-transform: none;
     white-space: nowrap;
 }
 
+/* "Primary" is a running status; blue keeps it apart from the green of a finished one. */
+.badge { --color-primary-soft: var(--color-info-soft); --color-primary-dark: var(--color-info); }
 .badge:is(.bg-primary, .badge-primary) { background: var(--color-primary-soft) !important; color: var(--color-primary-dark) !important; }
 .badge:is(.bg-success, .badge-success) { background: var(--color-success-soft) !important; color: var(--color-success) !important; }
 .badge:is(.bg-warning, .badge-warning) { background: var(--color-warning-soft) !important; color: var(--color-warning) !important; }

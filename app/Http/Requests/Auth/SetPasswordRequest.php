@@ -4,6 +4,7 @@ namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Validation\Rules\Password;
 
 class SetPasswordRequest extends FormRequest
 {
@@ -25,6 +26,6 @@ class SetPasswordRequest extends FormRequest
 
     public function rules(): array
     {
-        return ['password' => 'required|string|min:8|confirmed'];
+        return ['password' => ['required', 'string', Password::defaults(), 'confirmed']];
     }
 }

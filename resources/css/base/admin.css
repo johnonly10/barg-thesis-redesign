@@ -1,27 +1,27 @@
 /* Page defaults of the admin side. 1rem is 10px here. */
-html {
-    font-size: 62.5%;
-}
+html { font-size: 62.5%; }
+
+:root { --control-height: 40px; }
 
 body {
     margin: 0;
     background: var(--color-page);
     color: var(--color-text);
-    font: 400 14px/1.5 "Inter", system-ui, sans-serif;
+    font: 400 14.5px/1.5 var(--font-text);
     -webkit-font-smoothing: antialiased;
 }
 
-h1, .h1 { font-size: 24px; }
-h2, .h2 { font-size: 22px; }
-h3, .h3 { font-size: 20px; }
-h4, .h4 { font-size: 18px; }
+h1, .h1 { font-size: 30px; }
+h2, .h2 { font-size: 21px; }
+h3, .h3 { font-size: 17px; }
+h4, .h4 { font-size: 17px; }
 h5, .h5 { font-size: 16px; }
-h6, .h6 { font-size: 14px; }
+h6, .h6 { font-size: 14.5px; }
 
 /* Bootstrap font steps, set for the 10px rem. */
 .fs-1 { font-size: 26px !important; }
 .fs-2 { font-size: 22px !important; }
 .fs-3 { font-size: 18px !important; }
 .fs-4 { font-size: 16px !important; }
-.fs-5 { font-size: 14px !important; }
-.fs-6 { font-size: 13px !important; }
+.fs-5 { font-size: 14.5px !important; }
+.fs-6 { font-size: 13.5px !important; }

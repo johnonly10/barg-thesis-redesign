@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function() {
             dataLabels: {
                 enabled: false
             },
-            colors: ['#1F77B4', '#FF7F0E', '#2CA02C', '#D62728'],
+            colors: ['#6b7c72', '#2f6fb3', '#2f9e64', '#b3362c'],
             plotOptions: {
                 bar: {
                     borderRadius: 4,
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 ],
                 labels: {
                     style: {
-                        colors: '#6c757d',
+                        colors: '#5b6c62',
                         fontSize: '12px'
                     }
                 }
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', function() {
             yaxis: {
                 labels: {
                     style: {
-                        colors: '#6c757d',
+                        colors: '#5b6c62',
                         fontSize: '12px'
                     },
                     formatter: function(val) {
@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 style: {
                     fontSize: '18px',
                     fontWeight: 700,
-                    color: '#2c5282'
+                    color: '#1c2b23'
                 },
                 margin: 20
             },
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             },
             grid: {
-                borderColor: '#e9ecef',
+                borderColor: '#dde7e1',
                 strokeDashArray: 3
             },
             tooltip: {
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 align: 'center',
                 verticalAlign: 'middle',
                 style: {
-                    color: '#6c757d',
+                    color: '#5b6c62',
                     fontSize: '14px'
                 }
             }

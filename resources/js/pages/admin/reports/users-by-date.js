@@ -80,7 +80,7 @@ if (page.chartDataEmptyChartData) {
                 width: 3,
                 lineCap: 'round'
             },
-            colors: ['#4361ee', '#3bc9db', '#38d39f'],
+            colors: ['#2f6fb3', '#1f8a55', '#d09a12'],
             series: [{
                 name: 'Total Users',
                 data: page.chartDataTotalUsers,
@@ -89,7 +89,7 @@ if (page.chartDataEmptyChartData) {
                 categories: page.chartDataDates,
                 labels: {
                     style: {
-                        colors: '#637381',
+                        colors: '#5b6c62',
                         fontSize: '12px',
                         fontWeight: 400
                     },
@@ -106,22 +106,22 @@ if (page.chartDataEmptyChartData) {
                     style: {
                         fontSize: '14px',
                         fontWeight: 600,
-                        color: '#212B36'
+                        color: '#1c2b23'
                     }
                 },
                 axisBorder: {
                     show: true,
-                    color: '#E0E0E0'
+                    color: '#dde7e1'
                 },
                 axisTicks: {
                     show: true,
-                    color: '#E0E0E0'
+                    color: '#dde7e1'
                 },
                 crosshairs: {
                     show: true,
                     position: 'back',
                     stroke: {
-                        color: '#637381',
+                        color: '#5b6c62',
                         width: 1,
                         dashArray: 3
                     }
@@ -130,7 +130,7 @@ if (page.chartDataEmptyChartData) {
             yaxis: {
                 labels: {
                     style: {
-                        colors: '#637381',
+                        colors: '#5b6c62',
                         fontSize: '12px',
                         fontWeight: 400
                     },
@@ -143,7 +143,7 @@ if (page.chartDataEmptyChartData) {
                     style: {
                         fontSize: '14px',
                         fontWeight: 600,
-                        color: '#212B36'
+                        color: '#1c2b23'
                     }
                 },
                 min: function(min) {
@@ -153,7 +153,7 @@ if (page.chartDataEmptyChartData) {
                 forceNiceScale: true
             },
             grid: {
-                borderColor: '#F4F6F8',
+                borderColor: '#dde7e1',
                 strokeDashArray: 4,
                 padding: {
                     top: 0,

@@ -82,6 +82,9 @@ class CheckoutController extends Controller
 
     public function availableSlots(Request $request)
     {
-        return response()->json($this->orders->remainingSlots($request->query('date')));
+        // Without a valid day nothing is taken.
+        $date = validator($request->query(), ['date' => 'required|date_format:Y-m-d'])->valid()['date'] ?? null;
+
+        return response()->json($this->orders->remainingSlots($date));
     }
 }

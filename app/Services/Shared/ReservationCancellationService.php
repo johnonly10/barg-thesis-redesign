@@ -3,23 +3,51 @@
 namespace App\Services\Shared;
 
 use App\Models\AddonTransaction;
+use App\Models\Facility;
 use App\Models\Payment;
 use App\Models\QualificationApproval;
+use Illuminate\Support\Facades\DB;
 
 /**
- * Releases everything a canceled reservation was holding.
+ * Cancels a reservation and releases everything it was holding.
  */
 class ReservationCancellationService
 {
-    public function __construct(private AvailabilityRestorationService $availabilities) {}
+    public function __construct(private AvailabilityService $availabilities) {}
 
     /**
-     * Give back the capacity and the add-ons, forfeit the add-on payments and cancel the qualification.
-     * Expects to run inside a database transaction, once for every reservation.
+     * Cancel the reservation, give back its places and add-ons, forfeit the add-on payments and cancel the qualification.
+     *
+     * @param  array  $details  other columns to save, such as the reason
+     * @param  string|null  $onlyFrom  cancel only while the reservation still has this status
+     * @return bool false when somebody else canceled or changed it in the meantime
      */
-    public function release(Payment $reservation): void
+    public function cancel(Payment $reservation, array $details = [], ?string $onlyFrom = null): bool
     {
-        $this->availabilities->resetReservationAvailability($reservation);
+        // Read before the transaction, so that the transaction starts with the lock and counts the newest bookings.
+        $facilityId = $reservation->availability?->facility_id;
+
+        return DB::transaction(function () use ($reservation, $details, $onlyFrom, $facilityId) {
+            // The same lock as for new bookings, see ReservationPlacementService.
+            Facility::lockForUpdate()->find($facilityId);
+            $status = Payment::lockForUpdate()->findOrFail($reservation->id)->status;
+
+            if ($status === 'canceled' || ($onlyFrom && $status !== $onlyFrom)) {
+                return false;
+            }
+
+            $reservation->update(['status' => 'canceled'] + $details);
+            // One line for every booked day
+            $reservation->transactionReservations->each->update(['status' => 'canceled']);
+            $this->release($reservation);
+
+            return true;
+        });
+    }
+
+    private function release(Payment $reservation): void
+    {
+        $this->availabilities->refreshReservation($reservation);
 
         foreach ($reservation->transactionReservations as $transaction) {
             foreach ($transaction->addonTransactions as $addonTransaction) {

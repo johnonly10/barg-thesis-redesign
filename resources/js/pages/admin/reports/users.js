@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function() {
             offsetY: -20,
             style: {
                 fontSize: '12px',
-                colors: ["#304758"]
+                colors: ["#1c2b23"]
             }
         },
         stroke: {
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function() {
             colors: ['transparent']
         },
         grid: {
-            borderColor: '#f1f1f1',
+            borderColor: '#dde7e1',
             padding: {
                 top: 30
             }
@@ -128,14 +128,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 'Nov', 'Dec'
             ]
         },
-        colors: ['#0d6efd'],
+        colors: ['#1f8a55'],
         title: {
             text: 'Monthly Registration Trends for ' + page.selectedYear,
             align: 'center',
             style: {
                 fontSize: '16px',
                 fontWeight: 600,
-                color: '#2c5282'
+                color: '#1c2b23'
             },
             margin: 20
         }
@@ -153,14 +153,14 @@ document.addEventListener('DOMContentLoaded', function() {
             ...chartTheme.xaxis,
             categories: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6']
         },
-        colors: ['#198754'],
+        colors: ['#1f8a55'],
         title: {
             text: 'Weekly Registration Distribution for ' + page.createFromFormatMSelectedMonth + ' ' + page.selectedYear,
             align: 'center',
             style: {
                 fontSize: '16px',
                 fontWeight: 600,
-                color: '#2c5282'
+                color: '#1c2b23'
             },
             margin: 20
         }
@@ -180,14 +180,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 'Sunday'
             ]
         },
-        colors: ['#6610f2'],
+        colors: ['#1f8a55'],
         title: {
             text: 'Daily Registration Patterns for Week ' + page.selectedWeekId,
             align: 'center',
             style: {
                 fontSize: '16px',
                 fontWeight: 600,
-                color: '#2c5282'
+                color: '#1c2b23'
             },
             margin: 20
         }

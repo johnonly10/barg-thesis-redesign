@@ -21,17 +21,19 @@ class ShopController extends Controller
 
     public function index(Request $request, ShopService $shop, PromotionService $promotions, CatalogService $catalog)
     {
-        $order = $request->query('order', -1);
-        $f_categories = $request->query('categories', '');
-        $sex = $request->query('sex', '');
-        $priceRange = $request->query('priceRange', '');
-        $search = trim((string) $request->query('search', ''));
+        // A list in the address, such as search[]=, counts as nothing.
+        $text = fn (string $key) => is_string($value = $request->query($key)) ? trim($value) : '';
+        $order = $text('order') ?: -1;
+        $f_categories = $text('categories');
+        $sex = $text('sex');
+        $priceRange = $text('priceRange');
+        $search = $text('search');
 
         if ($priceRange !== '' && $order == -1) {
             $order = self::ORDER_PRICE_ASC;
         }
 
-        $only = array_values(array_intersect((array) $request->query('only', []), ['stock', 'sale']));
+        $only = array_values(array_intersect(['stock', 'sale'], array_filter((array) $request->query('only', []), 'is_string')));
         $products = $shop->paginateProducts($order, $f_categories, $sex, $priceRange, $search, $only);
         $this->recordChoices($request, $search, $products->total());
 

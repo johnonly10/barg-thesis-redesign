@@ -34,7 +34,7 @@
 }
 
 .customer-name {
-    font-size: 1.5rem;
+    font-size: 19px;
     font-weight: 500;
     color: var(--bs-gray-900);
     display: block;
@@ -44,7 +44,7 @@
 }
 
 .customer-email {
-    font-size: 1rem;
+    font-size: 14.5px;
     color: var(--bs-gray-500);
     display: block;
     word-break: break-all;
@@ -63,7 +63,7 @@
 }
 
 .product-name {
-    font-size: 1.5rem;
+    font-size: 19px;
     font-weight: 500;
     color: var(--bs-gray-800);
     display: block;
@@ -73,7 +73,7 @@
 }
 
 .variant-info {
-    font-size: 1rem;
+    font-size: 14.5px;
     color: var(--bs-gray-500);
     display: block;
     position: relative;
@@ -98,16 +98,16 @@
 }
 
 .total-amount {
-    font-size: 1.5rem;
+    font-size: 19px;
     font-weight: 600;
-    color: #198754;
+    color: var(--color-primary);
     display: block;
     position: relative;
     z-index: 1;
 }
 
 .unit-price {
-    font-size: 1rem;
+    font-size: 14.5px;
     color: var(--bs-gray-500);
     display: block;
     position: relative;
@@ -134,17 +134,17 @@
 
     .customer-name,
     .product-name {
-        font-size: 1.25rem;
+        font-size: 17px;
     }
 
     .customer-email,
     .variant-info,
     .unit-price {
-        font-size: 0.875rem;
+        font-size: 14px;
     }
 
     .total-amount {
-        font-size: 1.25rem;
+        font-size: 17px;
     }
 }
 

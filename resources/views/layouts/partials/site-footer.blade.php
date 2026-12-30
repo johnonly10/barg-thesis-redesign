@@ -3,15 +3,15 @@
     <div class="container">
         <div class="site-footer__grid">
             <div>
-                <a href="{{ route('home.index') }}" class="site-footer__logo">BaRG.</a>
+                <x-navigation.brand class="site-footer__logo" />
                 <p>The Business and Resource Generation (BaRG) Unit has been a cornerstone of our campus community for
                     years, offering a wide range of resources, items, and rentals.</p>
                 <div class="site-footer__social">
-                    <a href="https://www.facebook.com/obarg.cvsu/" target="_blank" rel="noopener" aria-label="Facebook">
-                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                    <a href="https://www.facebook.com/obarg.cvsu/" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i> Facebook
                     </a>
-                    <a href="https://www.youtube.com/channel/UC6p5srphejusQzaulrxmtow" target="_blank" rel="noopener" aria-label="YouTube">
-                        <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                    <a href="https://www.youtube.com/channel/UC6p5srphejusQzaulrxmtow" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube
                     </a>
                 </div>
             </div>
